@@ -1,156 +1,387 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini Strike FPS | Official Website</title>
-<style>
-  #features ul {
-  list-style: none;
-  padding: 0;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10191d;
-  color: white;
-  text-align: center;
-}
-nav {
-  background: #192328;
-  padding: 20px;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
-}
-nav a:hover { color: orange; }
-header { padding: 80px 20px; }
-h1 {
-  color: orange;
-  font-size: 48px;
-  margin-bottom: 10px;
-}
-section { padding: 35px 20px; }
-h2 { color: orange; }
-footer {
-  padding: 20px;
-  color: #aaa;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mini Strike FPS - Small Game. Big Battle.">
+  <title>Mini Strike FPS | Official Website</title>
+
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #151518;
+      --orange: #ff6a00;
+      --text: #f5f5f5;
+      --muted: #aaa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: #111114;
+      border-bottom: 2px solid var(--orange);
+      padding: 16px 6%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ddd;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 100px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, #38200f 0%, #15100d 35%, #0b0b0d 75%);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 8vw, 76px);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #ddd;
+      font-size: 20px;
+      margin: 15px 0 25px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #291608;
+      color: #ff8a35;
+      border: 1px solid var(--orange);
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    section {
+      padding: 75px 8%;
+      max-width: 1200px;
+      margin: auto;
+      scroll-margin-top: 85px;
+    }
+
+    section h2 {
+      color: var(--orange);
+      font-size: 30px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    section h3 {
+      color: white;
+      margin: 15px 0 8px;
+    }
+
+    section p {
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid #29292d;
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 25px;
+      margin-top: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .coming {
+      display: inline-block;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    .news-date {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #111114;
+      border-top: 2px solid var(--orange);
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--orange);
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 14px 5%;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#news">News</a>
-  <a href="#about">About</a>
-  <a href="#trailer">Trailer</a>
-  <a href="#roadmap">Roadmap</a>
-  <a href="#features">Game Features</a>
-  <a href="#modes">Game Modes</a>
-</nav>
+<header>
+  <nav>
+    <a href="#home" class="logo">MINI STRIKE FPS</a>
 
-<header id="home">
-  <h1>MINI STRIKE FPS</h1>
-  <h2>Small Game. Big Battle.</h2>
-  <p>Official Website</p>
-  <p>In Development</p>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#news">News</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#modes">Game Modes</a>
+      <a href="#teams">Teams</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#trailer">Trailer</a>
+    </div>
+  </nav>
 </header>
 
-<section id="news">
-  <h2>Latest News</h2>
-  <p>Our official website is now online!</p>
-</section>
-  
+<main>
+
+  <div class="hero" id="home">
+    <span class="tag">OFFICIAL GAME PROJECT</span>
+    <h1>MINI STRIKE FPS</h1>
+    <p>Small Game. Big Battle.</p>
+    <a href="#about" class="hero-button">EXPLORE THE GAME</a>
+  </div>
+
+  <section id="news">
+    <h2>Latest News</h2>
+    <div class="panel">
+      <span class="news-date">PROJECT UPDATE</span>
+      <h3>Welcome to Mini Strike FPS</h3>
+      <p>
+        Welcome to the official website of Mini Strike FPS.
+        Follow this website for future project updates and announcements.
+      </p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About the Game</h2>
+    <div class="panel">
+      <p>
+        Mini Strike FPS is a planned first-person shooter game project.
+        The project focuses on team-based combat, tactical gameplay
+        and an immersive battlefield experience.
+      </p>
+      <p>
+        Players will be able to join two opposing factions and
+        fight together in competitive team battles.
+      </p>
+      <p>
+        More information about the game will be revealed in the future.
+      </p>
+    </div>
+  </section>
+
   <section id="features">
-  <h2>Game Features</h2>
-  <ul>
-    <li>First-Person Shooter</li>
-    <li>Team Deathmatch</li>
-    <li>Two Factions: SNT and SHAD</li>
-    <li>Realistic Maps</li>
-    <li>Mobile Controls</li>
-    <li>Weapon Skins</li>
-  </ul>
-</section>
+    <h2>Game Features</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>First-Person Combat</h3>
+        <p>COMING SOON</p>
+      </div>
+      <div class="panel">
+        <h3>Team-Based Gameplay</h3>
+        <p>COMING SOON</p>
+      </div>
+      <div class="panel">
+        <h3>Weapons and Equipment</h3>
+        <p>COMING SOON</p>
+      </div>
+      <div class="panel">
+        <h3>Battlefield Environments</h3>
+        <p>COMING SOON</p>
+      </div>
+    </div>
+  </section>
 
-<section id="modes">
-  <h2>Game Modes</h2>
+  <section id="modes">
+    <h2>Game Modes</h2>
+    <div class="panel">
+      <span class="tag">AVAILABLE MODE IN PROJECT PLAN</span>
+      <h3>Team Deathmatch</h3>
+      <p>
+        Two opposing factions enter the battlefield:
+        SNT Sentinels and SHAD Shadow Unit.
+      </p>
+      <p>
+        Work together with your teammates, compete for points
+        and try to achieve the highest team score.
+      </p>
+      <h3>Match Rules</h3>
+      <ul>
+        <li>Two opposing teams</li>
+        <li>Team-based combat</li>
+        <li>Score points for your team</li>
+        <li>Work together to achieve victory</li>
+      </ul>
+    </div>
+  </section>
 
-  <h3>Team Deathmatch</h3>
-  <p>
-    Enter an intense battlefield where two factions,
-    SNT Sentinels and SHAD Shadow Unit, compete
-    for victory.
-  </p>
+  <section id="teams">
+    <h2>Factions</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>SNT SENTINELS</h3>
+        <p>A faction in the Mini Strike FPS universe.</p>
+        <span class="coming">MORE INFORMATION COMING SOON</span>
+      </div>
+      <div class="panel">
+        <h3>SHAD SHADOW UNIT</h3>
+        <p>A rival faction in the Mini Strike FPS universe.</p>
+        <span class="coming">MORE INFORMATION COMING SOON</span>
+      </div>
+    </div>
+  </section>
 
-  <h3>How to Play</h3>
-  <p>
-    Join your team, choose your equipment,
-    and work together to defeat the opposing
-    faction. Every elimination counts toward
-    your team's score.
-  </p>
+  <section id="roadmap">
+    <h2>Development Roadmap</h2>
+    <div class="panel">
+      <h3>2028 — Official Trailer</h3>
+      <p>Planned first official project trailer.</p>
+    </div>
+    <div class="panel">
+      <h3>2029 — Project Planning</h3>
+      <p>More project planning and preparation.</p>
+    </div>
+    <div class="panel">
+      <h3>2031 — Development Begins</h3>
+      <p>Planned start of the game development project.</p>
+    </div>
+    <p class="coming">ROADMAP SUBJECT TO CHANGE</p>
+  </section>
 
-  <h3>Match Rules</h3>
-  <ul>
-    <li>Two opposing factions</li>
-    <li>Fast-paced combat</li>
-    <li>Team-based gameplay</li>
-    <li>Respawn after elimination</li>
-    <li>Score points for your team</li>
-  </ul>
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="panel">
+      <h3>Game Screenshots and Artwork</h3>
+      <span class="coming">COMING SOON</span>
+    </div>
+  </section>
 
-  <h3>Victory Condition</h3>
-  <p>
-    The team with the highest score at the
-    end of the match wins.
-  </p>
+  <section id="trailer">
+    <h2>Official Trailer</h2>
+    <div class="panel">
+      <h3>Mini Strike FPS — Official Trailer</h3>
+      <p>The first official trailer is planned for 2028.</p>
+      <span class="coming">COMING SOON</span>
+    </div>
+  </section>
 
-  <p>More details coming soon.</p>
-</section>
-  
-<section id="roadmap">
-  <h2>Development Roadmap</h2>
-
-  <h3>2028 – Official Trailer</h3>
-  <p>Release the first official game trailer.</p>
-
-  <h3>2029 – Pre-Production</h3>
-  <p>Plan game mechanics and map designs.</p>
-
-  <h3>2030 – Game Design</h3>
-  <p>Prepare characters, teams and game modes.</p>
-
-  <h3>2031 – Development Begins</h3>
-  <p>Start rebuilding Mini Strike FPS.</p>
-
-</section> 
-  
-<section id="about">
-  <h2>About Mini Strike FPS</h2>
-  <p>
-    Mini Strike FPS is a tactical mobile first-person shooter
-    project focused on fast-paced action, team-based combat,
-    and immersive environments.
-  </p>
-  <p>
-    Choose your team, enter the battlefield, and fight for victory.
-    Designed with performance in mind, Mini Strike FPS aims to
-    deliver an exciting experience on low-end devices.
-  </p>
-
-</section>
-
-<section id="trailer">
-  <h2>Official Trailer</h2>
-  <p>Planned for 2028.</p>
-</section>
+</main>
 
 <footer>
-  &copy; 2026 Mini Strike FPS
+  <p><strong>MINI STRIKE FPS</strong></p>
+  <p>Small Game. Big Battle.</p>
+  <p>© 2026 Mini Strike FPS Project. All rights reserved.</p>
 </footer>
 
 </body>
