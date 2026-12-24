@@ -1,21 +1,14 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mini Strike FPS - Small Game. Big Battle.">
+  <meta name="theme-color" content="#090909">
   <title>Mini Strike FPS | Official Website</title>
+  <meta name="description" content="Mini Strike FPS — Small Game. Big Battle. An independent FPS game project.">
 
   <style>
-    :root {
-      --bg: #0b0b0d;
-      --panel: #151518;
-      --orange: #ff6a00;
-      --text: #f5f5f5;
-      --muted: #aaa;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -24,10 +17,10 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
+      background: #090909;
+      color: #f4f4f4;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
     }
 
     a {
@@ -36,15 +29,12 @@
     }
 
     header {
-      background: #111114;
-      border-bottom: 2px solid var(--orange);
-      padding: 16px 6%;
       position: sticky;
       top: 0;
       z-index: 100;
-    }
-
-    nav {
+      background: rgba(8,8,8,.96);
+      border-bottom: 1px solid #252525;
+      padding: 17px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -55,104 +45,102 @@
     .logo {
       font-size: 23px;
       font-weight: 900;
-      color: var(--orange);
       letter-spacing: 1px;
     }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 17px;
+    .logo span {
+      color: #ff6a00;
     }
 
-    .nav-links a {
+    nav {
+      display: flex;
+      gap: 19px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #bbb;
       font-size: 13px;
       font-weight: bold;
-      color: #ddd;
-      transition: 0.2s;
+      transition: .2s;
     }
 
-    .nav-links a:hover {
-      color: var(--orange);
+    nav a:hover {
+      color: #ff6a00;
     }
 
     .hero {
-      min-height: 520px;
-      padding: 100px 20px;
+      min-height: 570px;
+      padding: 110px 8%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: center;
-      text-align: center;
       background:
-        radial-gradient(ellipse at center, #38200f 0%, #15100d 35%, #0b0b0d 75%);
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 8vw, 76px);
-      font-weight: 900;
-      color: var(--orange);
-      line-height: 1.2;
-    }
-
-    .hero p {
-      color: #ddd;
-      font-size: 20px;
-      margin: 15px 0 25px;
+        linear-gradient(90deg, #090909 10%, rgba(9,9,9,.88) 65%, rgba(9,9,9,.55)),
+        radial-gradient(circle at 80% 45%, #552000, #090909 65%);
     }
 
     .tag {
-      display: inline-block;
-      background: #291608;
-      color: #ff8a35;
-      border: 1px solid var(--orange);
-      padding: 6px 15px;
-      border-radius: 20px;
-      font-size: 12px;
+      color: #ff6a00;
+      font-size: 13px;
       font-weight: bold;
-      letter-spacing: 2px;
+      letter-spacing: 4px;
     }
 
-    .hero-button {
+    h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: 1.05;
+      margin: 18px 0;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: #ff6a00;
+    }
+
+    .hero p {
+      color: #ccc;
+      font-size: 19px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
       display: inline-block;
-      background: var(--orange);
-      color: white;
-      padding: 12px 25px;
-      border-radius: 5px;
-      font-weight: bold;
-      margin-top: 15px;
+      width: fit-content;
+      background: #ff6a00;
+      color: #080808;
+      padding: 13px 25px;
+      font-weight: 900;
+      border-radius: 4px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: #ff8a36;
+      transform: translateY(-2px);
     }
 
     section {
       padding: 75px 8%;
-      max-width: 1200px;
-      margin: auto;
-      scroll-margin-top: 85px;
+      scroll-margin-top: 75px;
     }
 
-    section h2 {
-      color: var(--orange);
-      font-size: 30px;
-      margin-bottom: 25px;
-      text-transform: uppercase;
+    .section-label {
+      color: #ff6a00;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
     }
 
-    section h3 {
-      color: white;
-      margin: 15px 0 8px;
+    h2 {
+      font-size: 34px;
+      margin: 8px 0 15px;
     }
 
-    section p {
-      color: var(--muted);
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid #29292d;
-      border-left: 4px solid var(--orange);
-      border-radius: 8px;
-      padding: 25px;
-      margin-top: 18px;
+    .intro {
+      color: #aaa;
+      max-width: 720px;
+      margin-bottom: 30px;
     }
 
     .grid {
@@ -161,54 +149,117 @@
       gap: 18px;
     }
 
-    .coming {
+    .card {
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 7px;
+      padding: 25px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      border-color: #ff6a00;
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: #ff7a1a;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .dark {
+      background: #101010;
+    }
+
+    .status {
       display: inline-block;
-      color: var(--orange);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-top: 12px;
-    }
-
-    .news-date {
-      color: var(--orange);
-      font-size: 12px;
+      font-size: 11px;
+      color: #ff9a50;
+      border: 1px solid #88400f;
+      padding: 4px 9px;
+      border-radius: 3px;
+      margin-bottom: 12px;
       font-weight: bold;
     }
 
-    ul {
-      padding-left: 22px;
-      color: var(--muted);
+    .team-snt {
+      border-top: 3px solid #36a5ff;
+    }
+
+    .team-shad {
+      border-top: 3px solid #a34dff;
+    }
+
+    .log {
+      border-left: 3px solid #ff6a00;
+      margin: 20px 0;
+      padding: 5px 0 5px 22px;
+    }
+
+    .log strong {
+      color: #ff8733;
+    }
+
+    .log p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #292929;
+    }
+
+    .year {
+      color: #ff6a00;
+      font-size: 22px;
+      font-weight: 900;
+      min-width: 75px;
+    }
+
+    .roadmap-item p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .notice {
+      background: #17110c;
+      border: 1px solid #573015;
+      padding: 18px;
+      border-radius: 5px;
+      color: #d7bba5;
+      font-size: 14px;
     }
 
     footer {
-      background: #111114;
-      border-top: 2px solid var(--orange);
       text-align: center;
       padding: 35px 15px;
-      color: var(--muted);
+      background: #050505;
+      border-top: 1px solid #252525;
+      color: #777;
+      font-size: 13px;
     }
 
     footer strong {
-      color: var(--orange);
+      color: #ff6a00;
     }
 
-    @media (max-width: 700px) {
+    @media(max-width: 650px) {
       header {
-        padding: 14px 5%;
+        justify-content: center;
       }
 
       nav {
         justify-content: center;
-      }
-
-      .nav-links {
-        justify-content: center;
         gap: 12px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
       }
 
       section {
@@ -216,7 +267,8 @@
       }
 
       .hero {
-        min-height: 420px;
+        min-height: 480px;
+        padding: 80px 6%;
       }
     }
   </style>
@@ -225,164 +277,189 @@
 <body>
 
 <header>
+  <a class="logo" href="#home">MINI <span>STRIKE</span></a>
   <nav>
-    <a href="#home" class="logo">MINI STRIKE FPS</a>
-
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#news">News</a>
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#modes">Game Modes</a>
-      <a href="#teams">Teams</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#trailer">Trailer</a>
-    </div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#modes">Modes</a>
+    <a href="#teams">Teams</a>
+    <a href="#development">Development</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#gallery">Gallery</a>
   </nav>
 </header>
 
 <main>
 
-  <div class="hero" id="home">
-    <span class="tag">OFFICIAL GAME PROJECT</span>
-    <h1>MINI STRIKE FPS</h1>
+  <section class="hero" id="home">
+    <div class="tag">INDEPENDENT FPS GAME PROJECT</div>
+    <h1>MINI <span>STRIKE</span><br>FPS</h1>
     <p>Small Game. Big Battle.</p>
-    <a href="#about" class="hero-button">EXPLORE THE GAME</a>
-  </div>
-
-  <section id="news">
-    <h2>Latest News</h2>
-    <div class="panel">
-      <span class="news-date">PROJECT UPDATE</span>
-      <h3>Welcome to Mini Strike FPS</h3>
-      <p>
-        Welcome to the official website of Mini Strike FPS.
-        Follow this website for future project updates and announcements.
-      </p>
-    </div>
+    <a class="btn" href="#about">EXPLORE THE PROJECT</a>
   </section>
 
   <section id="about">
-    <h2>About the Game</h2>
-    <div class="panel">
-      <p>
-        Mini Strike FPS is a planned first-person shooter game project.
-        The project focuses on team-based combat, tactical gameplay
-        and an immersive battlefield experience.
-      </p>
-      <p>
-        Players will be able to join two opposing factions and
-        fight together in competitive team battles.
-      </p>
-      <p>
-        More information about the game will be revealed in the future.
-      </p>
+    <div class="section-label">01 / ABOUT</div>
+    <h2>About Mini Strike FPS</h2>
+    <p class="intro">
+      Mini Strike FPS is an independent first-person shooter game project.
+      The project aims to create exciting team-based combat with a focus
+      on accessible gameplay and a distinctive visual identity.
+    </p>
+    <div class="notice">
+      Mini Strike FPS is currently an early-stage project.
+      Its features, release plans and development schedule may change.
     </div>
   </section>
 
-  <section id="features">
+  <section class="dark" id="features">
+    <div class="section-label">02 / GAMEPLAY</div>
     <h2>Game Features</h2>
+    <p class="intro">
+      The following are planned design goals, not completed features.
+    </p>
+
     <div class="grid">
-      <div class="panel">
+      <div class="card">
         <h3>First-Person Combat</h3>
-        <p>COMING SOON</p>
+        <p>A first-person shooter experience focused on action and aiming.</p>
       </div>
-      <div class="panel">
-        <h3>Team-Based Gameplay</h3>
-        <p>COMING SOON</p>
+      <div class="card">
+        <h3>Team Battles</h3>
+        <p>Two opposing factions compete in team-based matches.</p>
       </div>
-      <div class="panel">
-        <h3>Weapons and Equipment</h3>
-        <p>COMING SOON</p>
+      <div class="card">
+        <h3>Weapons</h3>
+        <p>A collection of weapons is planned for future development.</p>
       </div>
-      <div class="panel">
-        <h3>Battlefield Environments</h3>
-        <p>COMING SOON</p>
+      <div class="card">
+        <h3>Maps</h3>
+        <p>Distinct combat environments are part of the project vision.</p>
       </div>
     </div>
   </section>
 
   <section id="modes">
-    <h2>Game Modes</h2>
-    <div class="panel">
-      <span class="tag">AVAILABLE MODE IN PROJECT PLAN</span>
+    <div class="section-label">03 / GAME MODES</div>
+    <h2>Team Deathmatch</h2>
+    <p class="intro">
+      The first planned game mode for Mini Strike FPS.
+      Two teams face each other in a competitive battle.
+      Detailed match rules are still being designed.
+    </p>
+    <div class="card">
+      <span class="status">PLANNED GAME MODE</span>
       <h3>Team Deathmatch</h3>
-      <p>
-        Two opposing factions enter the battlefield:
-        SNT Sentinels and SHAD Shadow Unit.
-      </p>
-      <p>
-        Work together with your teammates, compete for points
-        and try to achieve the highest team score.
-      </p>
-      <h3>Match Rules</h3>
-      <ul>
-        <li>Two opposing teams</li>
-        <li>Team-based combat</li>
-        <li>Score points for your team</li>
-        <li>Work together to achieve victory</li>
-      </ul>
+      <p>Choose your side, work with your teammates and compete for victory.</p>
     </div>
   </section>
 
-  <section id="teams">
-    <h2>Factions</h2>
+  <section class="dark" id="teams">
+    <div class="section-label">04 / FACTIONS</div>
+    <h2>Choose Your Side</h2>
+    <p class="intro">Two factions are part of the Mini Strike FPS universe.</p>
+
     <div class="grid">
-      <div class="panel">
+      <div class="card team-snt">
         <h3>SNT SENTINELS</h3>
-        <p>A faction in the Mini Strike FPS universe.</p>
-        <span class="coming">MORE INFORMATION COMING SOON</span>
+        <p>The Sentinel faction. More information about its identity and background will be revealed later.</p>
       </div>
-      <div class="panel">
+      <div class="card team-shad">
         <h3>SHAD SHADOW UNIT</h3>
-        <p>A rival faction in the Mini Strike FPS universe.</p>
-        <span class="coming">MORE INFORMATION COMING SOON</span>
+        <p>The Shadow Unit faction. Its story and visual identity are planned for future development.</p>
       </div>
     </div>
   </section>
 
-  <section id="roadmap">
-    <h2>Development Roadmap</h2>
-    <div class="panel">
-      <h3>2028 — Official Trailer</h3>
-      <p>Planned first official project trailer.</p>
+  <section id="development">
+    <div class="section-label">05 / DEVELOPMENT</div>
+    <h2>Development Log</h2>
+    <p class="intro">
+      Follow the project's progress. Only confirmed work is listed here.
+    </p>
+
+    <div class="log">
+      <strong>Project Concept</strong>
+      <p>The Mini Strike FPS concept and its two factions have been planned.</p>
     </div>
-    <div class="panel">
-      <h3>2029 — Project Planning</h3>
-      <p>More project planning and preparation.</p>
+
+    <div class="log">
+      <strong>Official Website</strong>
+      <p>The project's official website has been created and published.</p>
     </div>
-    <div class="panel">
-      <h3>2031 — Development Begins</h3>
-      <p>Planned start of the game development project.</p>
+
+    <div class="log">
+      <strong>Prototype Learning</strong>
+      <p>Learning the GDevelop editor through a separate small test project.</p>
     </div>
-    <p class="coming">ROADMAP SUBJECT TO CHANGE</p>
+
+    <div class="notice">
+      The GDevelop learning project is a separate prototype exercise.
+      It is not yet a playable Mini Strike FPS build.
+    </div>
+  </section>
+
+  <section class="dark" id="roadmap">
+    <div class="section-label">06 / ROADMAP</div>
+    <h2>Project Roadmap</h2>
+    <p class="intro">Tentative plans. Dates and milestones may change.</p>
+
+    <div class="roadmap-item">
+      <div class="year">2028</div>
+      <div>
+        <h3>Trailer Planning</h3>
+        <p>Target period for an official project trailer.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="year">2029</div>
+      <div>
+        <h3>Pre-Production</h3>
+        <p>Further planning and preparation for the project.</p>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="year">2031</div>
+      <div>
+        <h3>Development Goal</h3>
+        <p>Target period to begin full game development.</p>
+      </div>
+    </div>
   </section>
 
   <section id="gallery">
-    <h2>Gallery</h2>
-    <div class="panel">
-      <h3>Game Screenshots and Artwork</h3>
-      <span class="coming">COMING SOON</span>
+    <div class="section-label">07 / GALLERY</div>
+    <h2>Project Gallery</h2>
+    <p class="intro">
+      Official screenshots and development images will be published here
+      when they are available.
+    </p>
+    <div class="card">
+      <h3>Gallery Updates</h3>
+      <p>No official Mini Strike FPS gameplay screenshots have been published yet.</p>
     </div>
   </section>
 
-  <section id="trailer">
-    <h2>Official Trailer</h2>
-    <div class="panel">
-      <h3>Mini Strike FPS — Official Trailer</h3>
-      <p>The first official trailer is planned for 2028.</p>
-      <span class="coming">COMING SOON</span>
-    </div>
+  <section class="dark" id="trailer">
+    <div class="section-label">08 / OFFICIAL TRAILER</div>
+    <h2>Coming in the Future</h2>
+    <p class="intro">
+      An official Mini Strike FPS trailer is tentatively planned for 2028.
+      Stay tuned for future project updates.
+    </p>
   </section>
 
 </main>
 
 <footer>
   <p><strong>MINI STRIKE FPS</strong></p>
-  <p>Small Game. Big Battle.</p>
-  <p>© 2026 Mini Strike FPS Project. All rights reserved.</p>
+  <p>Independent game project. All plans are subject to change.</p>
+  <p>© 2026 Mini Strike FPS Project</p>
 </footer>
 
 </body>
 </html>
+```
