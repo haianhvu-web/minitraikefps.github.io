@@ -13,7 +13,11 @@
   <meta property="og:url" content="https://haianhvu-web.github.io/minitraikefps.github.io/">
   <meta name="twitter:card" content="summary">
   <title>Mini Strike FPS | Official Website</title>
-  <meta name="description" content="Mini Strike FPS — Small Game. Big Battle. An independent FPS game project.">
+  <meta name="description" content="Discover Mini Strike FPS, an independent team-based first-person shooter project. Follow its factions, development updates, roadmap and gallery.">
+  <meta name="author" content="Mini Strike FPS Project">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:title" content="Mini Strike FPS | Official Website">
+  <meta name="twitter:description" content="Small Game. Big Battle. Follow the independent Mini Strike FPS project.">
 
   <style>
     * {
@@ -432,6 +436,24 @@
       font-size: 14px;
     }
 
+    .status-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:22px; }
+    .status-card { background:#121212; border:1px solid #292929; border-radius:6px; padding:18px; }
+    .status-card h3 { color:#f2f2f2; font-size:16px; margin:8px 0 5px; }
+    .status-card p { color:#999; font-size:13px; }
+    .status-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#ff9a50; margin-right:7px; box-shadow:0 0 9px currentColor; }
+    .news-item { padding:20px; background:#121212; border:1px solid #292929; border-left:3px solid #ff6a00; border-radius:5px; }
+    .news-date { color:#ff9a50; font-size:11px; font-weight:900; letter-spacing:1.5px; }
+    .gallery-tile { min-height:170px; display:flex; flex-direction:column; justify-content:flex-end; padding:20px; overflow:hidden; background:linear-gradient(145deg,#251307,#111 58%,#202020); border:1px solid #573015; border-radius:7px; position:relative; }
+    .gallery-tile:before { content:""; position:absolute; width:150px; height:150px; right:-35px; top:-45px; border:1px solid rgba(255,106,0,.35); transform:rotate(35deg); box-shadow:0 0 35px rgba(255,106,0,.08); }
+    .gallery-tile strong,.gallery-tile span { position:relative; }
+    .gallery-tile strong { color:#ff9a50; letter-spacing:1px; }
+    .gallery-tile span { color:#aaa; font-size:12px; margin-top:5px; }
+    .team-mark { font-size:11px; font-weight:900; letter-spacing:2px; opacity:.8; margin-bottom:8px; }
+    .team-snt .team-mark { color:#36a5ff; }
+    .team-shad .team-mark { color:#bd82ff; }
+    @media(max-width:650px){ .status-grid{grid-template-columns:1fr 1fr} .gallery-tile{min-height:145px} }
+    @media(max-width:380px){ .status-grid{grid-template-columns:1fr} }
+
     .notice {
       background: #17110c;
       border: 1px solid #573015;
@@ -585,6 +607,7 @@
     <a href="#modes">Modes</a>
     <a href="#teams">Teams</a>
     <a href="#development">Development</a>
+    <a href="#news">News</a>
     <a href="#roadmap">Roadmap</a>
     <a href="#gallery">Gallery</a>
   </nav>
@@ -679,10 +702,12 @@
 
     <div class="grid">
       <div class="card team-snt">
+        <div class="team-mark">FACTION 01 / SENTINELS</div>
         <h3>SNT SENTINELS</h3>
         <p>The Sentinel faction. More information about its identity and background will be revealed later.</p>
       </div>
       <div class="card team-shad">
+        <div class="team-mark">FACTION 02 / SHADOW UNIT</div>
         <h3>SHAD SHADOW UNIT</h3>
         <p>The Shadow Unit faction. Its story and visual identity are planned for future development.</p>
       </div>
@@ -725,6 +750,24 @@
       The GDevelop learning project is a separate prototype exercise.
       It is not yet a playable Mini Strike FPS build.
     </div>
+    <h2 style="margin-top:38px">Development Status</h2>
+    <p class="intro">A transparent overview of the project\u2019s current stage.</p>
+    <div class="status-grid">
+      <article class="status-card"><span class="status"><span class="status-dot"></span>PLANNING</span><h3>Game Concept</h3><p>Core concept, Team Deathmatch direction and two factions planned.</p></article>
+      <article class="status-card"><span class="status"><span class="status-dot"></span>LIVE</span><h3>Official Website</h3><p>Website published with responsive layout and bilingual interface.</p></article>
+      <article class="status-card"><span class="status"><span class="status-dot"></span>LEARNING</span><h3>GDevelop Practice</h3><p>A separate learning prototype; not the playable Mini Strike FPS game.</p></article>
+      <article class="status-card"><span class="status"><span class="status-dot"></span>NOT STARTED</span><h3>Full Game Build</h3><p>No public playable Mini Strike FPS build is available yet.</p></article>
+    </div>
+  </section>
+
+  <section class="dark" id="news">
+    <div class="section-label">06 / NEWS & UPDATES</div><h2>Latest Project Updates</h2>
+    <p class="intro">Confirmed website and project notes. New entries will be added when there is real progress to share.</p>
+    <div class="grid">
+      <article class="news-item"><div class="news-date">25 DECEMBER 2026</div><h3>Website Foundation</h3><p>The official Mini Strike FPS website is online with responsive layouts, language switching and project information.</p></article>
+      <article class="news-item"><div class="news-date">25 DECEMBER 2026</div><h3>Search Visibility Setup</h3><p>Google Search Console verification and sitemap files have been added. Search indexing is still pending.</p></article>
+      <article class="news-item"><div class="news-date">CURRENT PROJECT NOTE</div><h3>Game Development</h3><p>The GDevelop practice project remains separate from the main Mini Strike FPS game. No gameplay release is announced.</p></article>
+    </div>
   </section>
 
   <section class="dark" id="roadmap">
@@ -764,10 +807,12 @@
       Official screenshots and development images will be published here
       when they are available.
     </p>
-    <div class="card">
-      <h3>Gallery Updates</h3>
-      <p>No official Mini Strike FPS gameplay screenshots have been published yet.</p>
+    <div class="grid">
+      <div class="gallery-tile"><strong>FACTION: SNT</strong><span>Faction showcase placeholder · artwork pending</span></div>
+      <div class="gallery-tile"><strong>FACTION: SHAD</strong><span>Faction showcase placeholder · artwork pending</span></div>
+      <div class="gallery-tile"><strong>ARENA CONCEPT</strong><span>Map showcase placeholder · screenshots pending</span></div>
     </div>
+    <p class="intro" style="margin-top:18px">These are labeled layout placeholders, not gameplay screenshots or final game assets. Real in-game captures will replace them when available.</p>
   </section>
 
   <section class="dark" id="trailer">
@@ -797,7 +842,7 @@
     "☰ MENU": "☰ MENU", "↑ TOP": "↑ ĐẦU TRANG", "🔗 COPY WEBSITE LINK": "🔗 SAO CHÉP LINK", "✓ LINK COPIED": "✓ ĐÃ SAO CHÉP LINK",
     "Motion": "Hiệu ứng", "✨ ON": "✨ BẬT", "⏸ OFF": "⏸ TẮT",
     "Home": "Trang chủ", "About": "Giới thiệu", "Features": "Tính năng",
-    "Modes": "Chế độ", "Teams": "Đội", "Development": "Phát triển",
+    "Modes": "Chế độ", "Teams": "Đội", "Development": "Phát triển", "News": "Tin tức",
     "Roadmap": "Lộ trình", "Gallery": "Thư viện",
     "INDEPENDENT FPS GAME PROJECT": "DỰ ÁN GAME FPS ĐỘC LẬP",
     "EXPLORE THE PROJECT": "KHÁM PHÁ DỰ ÁN",
@@ -824,6 +869,19 @@
     "The Sentinel faction. More information about its identity and background will be revealed later.": "Phe Sentinel. Thông tin về bản sắc và câu chuyện của phe sẽ được hé lộ sau.",
     "The Shadow Unit faction. Its story and visual identity are planned for future development.": "Phe Shadow Unit. Câu chuyện và phong cách hình ảnh sẽ được phát triển trong tương lai.",
     "05 / DEVELOPMENT": "05 / PHÁT TRIỂN", "Development Log": "Nhật ký phát triển",
+    "06 / NEWS & UPDATES": "06 / TIN TỨC & CẬP NHẬT", "Latest Project Updates": "Cập nhật dự án mới nhất",
+    "Confirmed website and project notes. New entries will be added when there is real progress to share.": "Thông tin đã xác nhận về website và dự án. Tin mới sẽ được thêm khi có tiến triển thực tế.",
+    "Website Foundation": "Nền tảng website", "The official Mini Strike FPS website is online with responsive layouts, language switching and project information.": "Website chính thức Mini Strike FPS đã hoạt động với giao diện thích ứng, chuyển đổi ngôn ngữ và thông tin dự án.",
+    "Search Visibility Setup": "Thiết lập khả năng xuất hiện trên tìm kiếm", "Google Search Console verification and sitemap files have been added. Search indexing is still pending.": "Đã thêm xác minh Google Search Console và các tệp sitemap. Quá trình lập chỉ mục vẫn đang chờ.",
+    "CURRENT PROJECT NOTE": "GHI CHÚ DỰ ÁN HIỆN TẠI", "Game Development": "Phát triển trò chơi", "The GDevelop practice project remains separate from the main Mini Strike FPS game. No gameplay release is announced.": "Dự án thực hành GDevelop vẫn tách biệt với game Mini Strike FPS chính. Chưa có thông báo phát hành bản chơi thử.",
+    "Development Status": "Trạng thái phát triển", "A transparent overview of the project’s current stage.": "Tổng quan minh bạch về giai đoạn hiện tại của dự án.",
+    "PLANNING": "ĐANG LÊN KẾ HOẠCH", "LIVE": "ĐANG HOẠT ĐỘNG", "LEARNING": "ĐANG HỌC TẬP", "NOT STARTED": "CHƯA BẮT ĐẦU",
+    "Game Concept": "Ý tưởng trò chơi", "Core concept, Team Deathmatch direction and two factions planned.": "Ý tưởng cốt lõi, định hướng Team Deathmatch và hai phe đã được lên kế hoạch.",
+    "Website published with responsive layout and bilingual interface.": "Website đã xuất bản với giao diện thích ứng và song ngữ.", "GDevelop Practice": "Thực hành GDevelop", "A separate learning prototype; not the playable Mini Strike FPS game.": "Một nguyên mẫu học tập riêng; không phải game Mini Strike FPS có thể chơi.",
+    "Full Game Build": "Bản game hoàn chỉnh", "No public playable Mini Strike FPS build is available yet.": "Hiện chưa có bản Mini Strike FPS công khai để chơi.",
+    "FACTION 01 / SENTINELS": "PHE 01 / SENTINELS", "FACTION 02 / SHADOW UNIT": "PHE 02 / SHADOW UNIT",
+    "Faction showcase placeholder · artwork pending": "Khung giới thiệu phe · đang chờ hình minh họa", "Map showcase placeholder · screenshots pending": "Khung giới thiệu bản đồ · đang chờ ảnh chụp",
+    "These are labeled layout placeholders, not gameplay screenshots or final game assets. Real in-game captures will replace them when available.": "Đây là khung bố cục có nhãn, không phải ảnh gameplay hay tài sản game hoàn chỉnh. Ảnh chụp trong game thật sẽ được thêm khi có.",
     "Follow the project's progress. Only confirmed work is listed here.": "Theo dõi tiến độ dự án. Chỉ những công việc đã xác nhận mới được liệt kê tại đây.",
     "Project Concept": "Ý tưởng dự án",
     "The Mini Strike FPS concept and its two factions have been planned.": "Ý tưởng Mini Strike FPS cùng hai phe phái đã được lên kế hoạch.",
