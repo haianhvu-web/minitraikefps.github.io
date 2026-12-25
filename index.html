@@ -101,23 +101,46 @@
     }
 
     .settings-toggle {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid #ff6a00;
       background: #15100c;
       color: #ff9a50;
-      padding: 8px 13px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 900;
+      border-radius: 5px;
       cursor: pointer;
-      transition: .2s ease;
-      white-space: nowrap;
+      transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .settings-gear {
+      display: inline-block;
+      font-size: 21px;
+      line-height: 1;
+      transform-origin: 50% 50%;
     }
 
     .settings-toggle:hover,
     .settings-toggle[aria-expanded="true"] {
-      color: #080808;
-      background: #ff6a00;
+      background: #241306;
+      border-color: #ff8a36;
       box-shadow: 0 0 16px rgba(255,106,0,.3);
+    }
+
+    .settings-gear.spin-once {
+      animation: settingsGearSpin .55s ease-in-out;
+    }
+
+    @keyframes settingsGearSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .settings-gear.spin-once {
+        animation: none;
+      }
     }
 
     .settings-panel {
@@ -501,7 +524,7 @@
     <a href="#gallery">Gallery</a>
   </nav>
   <div class="settings-wrap">
-    <button class="settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙️ SETTINGS</button>
+    <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settingsPanel"><span class="settings-gear" aria-hidden="true">⚙️</span></button>
     <div class="settings-panel" id="settingsPanel" hidden>
       <div class="settings-row">
         <span class="settings-label">Language</span>
@@ -747,8 +770,14 @@
   const settingsPanel = document.getElementById("settingsPanel");
   settingsToggle.addEventListener("click", () => {
     const isOpen = settingsToggle.getAttribute("aria-expanded") === "true";
+    const gear = settingsToggle.querySelector(".settings-gear");
+    gear.classList.remove("spin-once");
+    void gear.offsetWidth;
+    gear.classList.add("spin-once");
     settingsToggle.setAttribute("aria-expanded", String(!isOpen));
+    settingsToggle.setAttribute("aria-label", isOpen ? "Open settings" : "Close settings");
     settingsPanel.hidden = isOpen;
+    gear.addEventListener("animationend", () => gear.classList.remove("spin-once"), { once: true });
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".settings-wrap")) {
