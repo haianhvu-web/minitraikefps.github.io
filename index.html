@@ -95,6 +95,66 @@
     }
 
 
+    .settings-wrap {
+      position: relative;
+      z-index: 110;
+    }
+
+    .settings-toggle {
+      border: 1px solid #ff6a00;
+      background: #15100c;
+      color: #ff9a50;
+      padding: 8px 13px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .settings-toggle:hover,
+    .settings-toggle[aria-expanded="true"] {
+      color: #080808;
+      background: #ff6a00;
+      box-shadow: 0 0 16px rgba(255,106,0,.3);
+    }
+
+    .settings-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 225px;
+      padding: 14px;
+      background: #111;
+      border: 1px solid #573015;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    }
+
+    .settings-panel[hidden] {
+      display: none;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .settings-row + .settings-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #292929;
+    }
+
+    .settings-label {
+      color: #ddd;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
     .language-switch {
       border: 1px solid #ff6a00;
       background: transparent;
@@ -390,6 +450,17 @@
         padding: 6px 1px;
       }
 
+      .settings-wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .settings-panel {
+        right: 50%;
+        transform: translateX(50%);
+      }
+
       .language-switch {
         padding: 7px 10px;
       }
@@ -429,8 +500,19 @@
     <a href="#roadmap">Roadmap</a>
     <a href="#gallery">Gallery</a>
   </nav>
-  <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch to Vietnamese">🌐 VI</button>
-  <button class="language-switch sound-switch" id="soundSwitch" type="button" aria-pressed="false">🔇 SOUND OFF</button>
+  <div class="settings-wrap">
+    <button class="settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙️ SETTINGS</button>
+    <div class="settings-panel" id="settingsPanel" hidden>
+      <div class="settings-row">
+        <span class="settings-label">Language</span>
+        <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch to Vietnamese">🌐 VI</button>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">Sound</span>
+        <button class="language-switch sound-switch" id="soundSwitch" type="button" aria-pressed="false">🔇 SOUND OFF</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -606,6 +688,7 @@
 
 <script>
   const translations = {
+    "⚙️ SETTINGS": "⚙️ CÀI ĐẶT", "Language": "Ngôn ngữ", "Sound": "Âm thanh",
     "Home": "Trang chủ", "About": "Giới thiệu", "Features": "Tính năng",
     "Modes": "Chế độ", "Teams": "Đội", "Development": "Phát triển",
     "Roadmap": "Lộ trình", "Gallery": "Thư viện",
@@ -660,6 +743,26 @@
     "Independent game project. All plans are subject to change.": "Dự án game độc lập. Mọi kế hoạch đều có thể thay đổi."
   };
 
+  const settingsToggle = document.getElementById("settingsToggle");
+  const settingsPanel = document.getElementById("settingsPanel");
+  settingsToggle.addEventListener("click", () => {
+    const isOpen = settingsToggle.getAttribute("aria-expanded") === "true";
+    settingsToggle.setAttribute("aria-expanded", String(!isOpen));
+    settingsPanel.hidden = isOpen;
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".settings-wrap")) {
+      settingsPanel.hidden = true;
+      settingsToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      settingsPanel.hidden = true;
+      settingsToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
   const languageButton = document.getElementById("languageSwitch");
   let currentLanguage = "en";
 
@@ -679,6 +782,9 @@
     });
     languageButton.textContent = language === "en" ? "🌐 VI" : "🌐 EN";
     languageButton.setAttribute("aria-label", language === "en" ? "Chuyển sang tiếng Việt" : "Switch to English");
+    soundButton.textContent = soundEnabled
+      ? (language === "en" ? "🔊 SOUND ON" : "🔊 ÂM THANH BẬT")
+      : (language === "en" ? "🔇 SOUND OFF" : "🔇 ÂM THANH TẮT");
   }
 
   languageButton.addEventListener("click", () => {
@@ -734,7 +840,9 @@
 
   soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
-    soundButton.textContent = soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+    soundButton.textContent = soundEnabled
+      ? (currentLanguage === "en" ? "🔊 SOUND ON" : "🔊 ÂM THANH BẬT")
+      : (currentLanguage === "en" ? "🔇 SOUND OFF" : "🔇 ÂM THANH TẮT");
     soundButton.setAttribute("aria-pressed", String(soundEnabled));
     if (soundEnabled) playClickSound();
   });
