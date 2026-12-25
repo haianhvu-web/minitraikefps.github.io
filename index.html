@@ -210,6 +210,16 @@
       white-space: nowrap;
     }
 
+    .page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080808;transition:opacity .35s ease,visibility .35s ease}
+    .page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-content{text-align:center}.loader-mark{color:#ff6a00;font-size:30px;font-weight:900;letter-spacing:3px;animation:loaderPulse 1s ease-in-out infinite alternate}
+    .loader-line{width:150px;height:3px;margin:16px auto 0;overflow:hidden;background:#292929}
+    .loader-line:after{content:"";display:block;width:45%;height:100%;background:#ff6a00;animation:loaderProgress .9s ease-in-out infinite}
+    @keyframes loaderPulse{to{opacity:.55}} @keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+    .reveal-ready .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .reveal-ready .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+    .reduce-motion *, .reduce-motion *:before, .reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    @media(prefers-reduced-motion:reduce){.page-loader{transition:none}.loader-mark,.loader-line:after{animation:none}.reveal-ready .reveal-on-scroll{opacity:1;transform:none;transition:none}}
     .hero {
       min-height: 570px;
       padding: 110px 8%;
@@ -511,6 +521,8 @@
 
 <body>
 
+<div class="page-loader" id="pageLoader" role="status" aria-label="Loading Mini Strike"><div class="loader-content"><div class="loader-mark">MINI STRIKE</div><div class="loader-line"></div></div></div>
+
 <header>
   <a class="logo" href="#home">MINI <span>STRIKE</span></a>
   <nav>
@@ -533,6 +545,10 @@
       <div class="settings-row">
         <span class="settings-label">Sound</span>
         <button class="language-switch sound-switch" id="soundSwitch" type="button" aria-pressed="false">🔇 SOUND OFF</button>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label" id="motionLabel">Motion</span>
+        <button class="language-switch" id="motionSwitch" type="button" aria-pressed="true">✨ ON</button>
       </div>
     </div>
   </div>
@@ -638,6 +654,11 @@
     </div>
 
     <div class="log">
+      <strong>Website Update — 25 December 2026</strong>
+      <p>Responsive layouts, a settings menu, English and Vietnamese language switching, and optional interface sounds are available on the official website.</p>
+    </div>
+
+    <div class="log">
       <strong>Prototype Learning</strong>
       <p>Learning the GDevelop editor through a separate small test project.</p>
     </div>
@@ -712,6 +733,7 @@
 <script>
   const translations = {
     "⚙️ SETTINGS": "⚙️ CÀI ĐẶT", "Language": "Ngôn ngữ", "Sound": "Âm thanh",
+    "Motion": "Hiệu ứng", "✨ ON": "✨ BẬT", "⏸ OFF": "⏸ TẮT",
     "Home": "Trang chủ", "About": "Giới thiệu", "Features": "Tính năng",
     "Modes": "Chế độ", "Teams": "Đội", "Development": "Phát triển",
     "Roadmap": "Lộ trình", "Gallery": "Thư viện",
@@ -745,6 +767,8 @@
     "The Mini Strike FPS concept and its two factions have been planned.": "Ý tưởng Mini Strike FPS cùng hai phe phái đã được lên kế hoạch.",
     "Official Website": "Trang web chính thức",
     "The project's official website has been created and published.": "Trang web chính thức của dự án đã được tạo và xuất bản.",
+    "Website Update — 25 December 2026": "Cập nhật website — 25/12/2026",
+    "Responsive layouts, a settings menu, English and Vietnamese language switching, and optional interface sounds are available on the official website.": "Website hiện có giao diện thích ứng, menu cài đặt, chuyển đổi tiếng Anh và tiếng Việt, cùng âm thanh giao diện tùy chọn.",
     "Prototype Learning": "Học làm nguyên mẫu",
     "Learning the GDevelop editor through a separate small test project.": "Tìm hiểu trình chỉnh sửa GDevelop thông qua một dự án thử nghiệm nhỏ riêng biệt.",
     "The GDevelop learning project is a separate prototype exercise. It is not yet a playable Mini Strike FPS build.": "Dự án học GDevelop là một bài thực hành nguyên mẫu riêng. Đây chưa phải phiên bản Mini Strike FPS có thể chơi được.",
@@ -765,6 +789,31 @@
     "An official Mini Strike FPS trailer is tentatively planned for 2028. Stay tuned for future project updates.": "Trailer chính thức của Mini Strike FPS dự kiến được thực hiện vào năm 2028. Hãy theo dõi những cập nhật tiếp theo của dự án.",
     "Independent game project. All plans are subject to change.": "Dự án game độc lập. Mọi kế hoạch đều có thể thay đổi."
   };
+
+  const pageLoader = document.getElementById("pageLoader");
+  function hidePageLoader(){pageLoader.classList.add("is-hidden");}
+  window.addEventListener("load",()=>window.setTimeout(hidePageLoader,450),{once:true});
+  window.setTimeout(hidePageLoader,2200);
+
+  const revealItems=document.querySelectorAll("main section,main .card,main .log,main .roadmap-item");
+  if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.body.classList.add("reveal-ready");
+    revealItems.forEach(item=>item.classList.add("reveal-on-scroll"));
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}
+    }),{threshold:.12});
+    revealItems.forEach(item=>revealObserver.observe(item));
+  }
+
+  const motionButton=document.getElementById("motionSwitch");
+  const motionLabel=document.getElementById("motionLabel");
+  let motionEnabled=true;
+  motionButton.addEventListener("click",()=>{
+    motionEnabled=!motionEnabled;
+    document.body.classList.toggle("reduce-motion",!motionEnabled);
+    motionButton.textContent=motionEnabled?"✨ ON":"⏸ OFF";
+    motionButton.setAttribute("aria-pressed",String(motionEnabled));
+  });
 
   const settingsToggle = document.getElementById("settingsToggle");
   const settingsPanel = document.getElementById("settingsPanel");
@@ -804,6 +853,8 @@
         }
       }
     });
+    motionLabel.textContent = language === "en" ? "Motion" : "Hiệu ứng";
+    motionButton.textContent = motionEnabled ? (language === "en" ? "✨ ON" : "✨ BẬT") : (language === "en" ? "⏸ OFF" : "⏸ TẮT");
     languageButton.textContent = language === "en" ? "🌐 VI" : "🌐 EN";
     languageButton.setAttribute("aria-label", language === "en" ? "Chuyển sang tiếng Việt" : "Switch to English");
     soundButton.textContent = soundEnabled
