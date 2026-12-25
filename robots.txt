@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haianhvu-web.github.io/minitraikefps.github.io/sitemap.xml
