@@ -588,6 +588,75 @@
         font-size: 11px;
       }
     }
+
+    /* UI scale + restored hover feedback */
+    body { font-size: 108%; }
+    header { padding-top: 18.4px; padding-bottom: 18.4px; }
+    nav { gap: 20.5px; }
+    nav a { font-size: 14px; padding: 7.6px 2.2px; }
+    .logo { font-size: 24.8px; }
+    .btn { padding: 14px 27px; font-size: 108%; }
+    .menu-toggle { padding: 8.6px 11.9px; font-size: 108%; }
+    .settings-toggle { width: 43px; height: 43px; }
+    .settings-gear { font-size: 22.7px; }
+    .language-switch { padding: 7.6px 13px; font-size: 13px; }
+    .copy-link { padding: 9.7px 15.1px; font-size: 108%; }
+    .back-to-top { width: 50px; height: 50px; font-size: 22.7px; }
+    section { padding-top: 81px; padding-bottom: 81px; }
+    h2 { font-size: 36.7px; }
+    .section-label { font-size: 13px; }
+    .grid { gap: 19.5px; }
+    .card { padding: 27px; }
+    .card h3 { font-size: 21.6px; }
+    .card p { font-size: 15.1px; }
+    .status-card { padding: 19.4px; }
+    .status-card h3 { font-size: 17.3px; }
+    .status-card p { font-size: 14px; }
+    .news-item { padding: 21.6px; }
+    .gallery-tile { min-height: 184px; padding: 21.6px; }
+    .intro { font-size: 108%; }
+    a, button, .card, .status-card, .news-item, .gallery-tile {
+      -webkit-tap-highlight-color: transparent;
+    }
+    a, button, .card, .status-card, .news-item, .gallery-tile {
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+        box-shadow .2s ease, transform .2s ease, text-shadow .2s ease;
+    }
+    a:hover, a:focus-visible {
+      color: #ffad70;
+      text-shadow: 0 0 10px rgba(255,106,0,.35);
+    }
+    button:hover, button:focus-visible {
+      border-color: #ffad70;
+      box-shadow: 0 0 17px rgba(255,106,0,.3);
+      transform: translateY(-2px) scale(1.04);
+    }
+    .card:hover, .status-card:hover, .news-item:hover, .gallery-tile:hover {
+      border-color: #ff6a00;
+      box-shadow: 0 9px 26px rgba(255,106,0,.13);
+      transform: translateY(-4px) scale(1.015);
+    }
+    .gallery-tile:hover { background-color: #1b1009; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #ffad70;
+      outline-offset: 3px;
+    }
+    @media(max-width: 650px) {
+      header { padding-top: 14px; padding-bottom: 14px; }
+      nav { gap: 7.6px 14px; }
+      nav a { font-size: 13px; padding: 6.5px 1.1px; }
+      section { padding: 59px 6%; }
+      .hero { padding: 86px 6%; }
+      .settings-toggle { width: 43px; height: 43px; }
+      .language-switch { padding: 7.6px 10.8px; }
+      .gallery-tile { min-height: 157px; }
+    }
+    @media(max-width: 380px) {
+      nav { column-gap: 9.7px; }
+      nav a { font-size: 12px; }
+      .btn { padding: 13px 22px; }
+    }
+
   </style>
   <meta name="google-site-verification" content="MDD5tl2MCWt_yz5oKUTCZul_aJsLtlOZ0Er1mxqNnVA" />
 </head>
