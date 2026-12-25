@@ -49,22 +49,6 @@
       background: linear-gradient(90deg, #ff6a00, #ffb36b);
       box-shadow: 0 0 12px rgba(255,106,0,.65); pointer-events: none;
     }
-    .custom-cursor {
-      position: fixed; top: 0; left: 0; z-index: 10000; width: 22px; height: 22px;
-      border: 1.5px solid #ff7a1a; border-radius: 50%; pointer-events: none;
-      transform: translate(-50%, -50%); opacity: 0;
-      transition: width .12s ease, height .12s ease, opacity .15s ease;
-      box-shadow: 0 0 10px rgba(255,106,0,.35);
-    }
-    .custom-cursor::after {
-      content: ""; position: absolute; width: 4px; height: 4px; top: 50%; left: 50%;
-      border-radius: 50%; background: #ff6a00; transform: translate(-50%, -50%);
-    }
-    .custom-cursor.is-hovering { width: 32px; height: 32px; background: rgba(255,106,0,.08); }
-    @media (hover: hover) and (pointer: fine) {
-      body.custom-cursor-enabled, body.custom-cursor-enabled a, body.custom-cursor-enabled button { cursor: none; }
-      body.custom-cursor-enabled .custom-cursor { opacity: 1; }
-    }
     .back-to-top {
       position: fixed; right: 22px; bottom: 22px; z-index: 90; width: 46px; height: 46px;
       border: 1px solid #ff6a00; border-radius: 5px; background: rgba(18,18,18,.94);
@@ -588,7 +572,6 @@
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 <div class="page-loader" id="pageLoader" role="status" aria-label="Loading Mini Strike"><div class="loader-content"><div class="loader-mark">MINI STRIKE</div><div class="loader-line"></div></div></div>
 
 <header>
@@ -729,7 +712,7 @@
 
     <div class="log">
       <strong>Website Polish — 25 December 2026</strong>
-      <p>Custom FPS cursor, scroll progress indicator, back-to-top button, mobile navigation, SEO metadata, custom 404 page, copy-link button, and subtle animated background effects are available.</p>
+      <p>Scroll progress indicator, back-to-top button, mobile navigation, SEO metadata, custom 404 page, copy-link button, and subtle animated background effects are available.</p>
     </div>
 
     <div class="log">
@@ -894,18 +877,6 @@
   window.addEventListener("resize", updateScrollUI);
   updateScrollUI();
   topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: motionEnabled ? "smooth" : "auto" }));
-
-  const cursor = document.getElementById("customCursor");
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.body.classList.add("custom-cursor-enabled");
-    window.addEventListener("mousemove", event => {
-      cursor.style.left = event.clientX + "px";
-      cursor.style.top = event.clientY + "px";
-    }, { passive: true });
-    document.addEventListener("mouseover", event => {
-      cursor.classList.toggle("is-hovering", !!event.target.closest("a, button"));
-    });
-  }
 
   const copyLinkButton = document.getElementById("copyLink");
   copyLinkButton.addEventListener("click", async () => {
