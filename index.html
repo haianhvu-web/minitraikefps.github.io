@@ -128,7 +128,7 @@
       box-shadow: 0 0 16px rgba(255,106,0,.3);
     }
 
-    .settings-gear.spin-once {
+    .settings-toggle:hover .settings-gear {
       animation: settingsGearSpin .55s ease-in-out;
     }
 
@@ -138,7 +138,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .settings-gear.spin-once {
+      .settings-toggle:hover .settings-gear {
         animation: none;
       }
     }
@@ -770,14 +770,9 @@
   const settingsPanel = document.getElementById("settingsPanel");
   settingsToggle.addEventListener("click", () => {
     const isOpen = settingsToggle.getAttribute("aria-expanded") === "true";
-    const gear = settingsToggle.querySelector(".settings-gear");
-    gear.classList.remove("spin-once");
-    void gear.offsetWidth;
-    gear.classList.add("spin-once");
     settingsToggle.setAttribute("aria-expanded", String(!isOpen));
     settingsToggle.setAttribute("aria-label", isOpen ? "Open settings" : "Close settings");
     settingsPanel.hidden = isOpen;
-    gear.addEventListener("animationend", () => gear.classList.remove("spin-once"), { once: true });
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".settings-wrap")) {
