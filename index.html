@@ -754,6 +754,44 @@
     @media (max-width: 380px) {
       .brand-banner-mark { display: none; }
     }
+
+    /* Logo identity section */
+    .logo-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(150px, .55fr);
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+    }
+    .logo-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 18px;
+      background: #0b0b0b;
+      border: 1px solid #303030;
+      border-radius: 8px;
+    }
+    .logo-icon-card {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 22px;
+      background: #111;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .logo-icon-card img { width: 84px; height: 84px; object-fit: contain; }
+    .logo-icon-card span { color: #aaa; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+    .logo-description { margin-top: 20px; color: #bbb; line-height: 1.8; max-width: 850px; }
+    @media (max-width: 650px) {
+      .logo-showcase { grid-template-columns: 1fr; gap: 16px; }
+      .logo-icon-card { min-height: 145px; }
+    }
 </style>
   <meta name="google-site-verification" content="MDD5tl2MCWt_yz5oKUTCZul_aJsLtlOZ0Er1mxqNnVA" />
 </head>
@@ -769,6 +807,7 @@
   <nav id="mainNav">
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#logo-identity">Logo</a>
     <a href="#features">Features</a>
     <a href="#modes">Modes</a>
     <a href="#teams">Teams</a>
@@ -827,6 +866,27 @@
       Mini Strike FPS is currently an early-stage project.
       Its features, release plans and development schedule may change.
     </div>
+  </section>
+
+  <section id="logo-identity">
+    <div class="section-label">02 / BRAND IDENTITY</div>
+    <h2>Mini Strike Logo</h2>
+    <p class="intro">
+      The logo is the visual identity of Mini Strike FPS. It helps players
+      recognize the project across the website and future game materials.
+    </p>
+    <div class="logo-showcase">
+      <img class="logo-preview" src="mini-strike-banner.png" alt="Mini Strike FPS logo artwork">
+      <div class="logo-icon-card">
+        <img src="mini-strike-favicon.png" alt="Mini Strike favicon">
+        <span>APP &amp; BROWSER ICON</span>
+      </div>
+    </div>
+    <p class="logo-description">
+      The wide logo artwork is used for larger brand displays, while the compact
+      icon is designed for small spaces such as the browser tab. Both help keep
+      the Mini Strike identity consistent.
+    </p>
   </section>
 
   <section class="dark" id="features">
