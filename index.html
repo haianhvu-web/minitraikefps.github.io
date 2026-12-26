@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <link rel="icon" type="image/png" href="mini-strike-favicon.png">\n  <link rel="apple-touch-icon" href="mini-strike-favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="mini-strike-favicon.png">
+  <link rel="apple-touch-icon" href="mini-strike-favicon.png">
   <meta name="theme-color" content="#090909">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="Mini Strike FPS, indie FPS, first-person shooter, game project">
@@ -88,6 +90,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
+    }
+
+    .hero-brand {
+      display: block;
+      width: min(760px, 92%);
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
     }
 
     .logo {
@@ -702,6 +713,7 @@
 <main>
 
   <section class="hero" id="home">
+    <img class="hero-brand" src="mini-strike-banner.png" alt="Mini Strike FPS — Small Game. Big Battle." fetchpriority="high">
     <div class="tag">INDEPENDENT FPS GAME PROJECT</div>
     <h1>MINI <span>STRIKE</span><br>FPS</h1>
     <p>Small Game. Big Battle.</p>
