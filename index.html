@@ -266,8 +266,52 @@
       width: 100%;
     }
 
-    .sound-switch {
-      white-space: nowrap;
+    .setting-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 78px;
+      border: 0;
+      background: transparent;
+      color: #aaa;
+      cursor: pointer;
+      font: 800 11px Arial, sans-serif;
+    }
+    .switch-state { min-width: 24px; text-align: right; letter-spacing: .5px; }
+    .switch-track {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 23px;
+      flex: 0 0 42px;
+      border: 1px solid #555;
+      border-radius: 20px;
+      background: #292929;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .setting-switch.is-on { color: #ffad70; }
+    .setting-switch.is-on .switch-track {
+      background: #a94708;
+      border-color: #ff6a00;
+      box-shadow: 0 0 10px rgba(255,106,0,.2);
+    }
+    .setting-switch.is-on .switch-thumb {
+      transform: translateX(19px);
+      background: #fff;
+    }
+    .setting-switch:focus-visible { outline: 2px solid #ffad70; outline-offset: 4px; }
+    @media(prefers-reduced-motion:reduce) {
+      .switch-track,.switch-thumb { transition: none; }
     }
 
     .page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080808;transition:opacity .35s ease,visibility .35s ease}
@@ -913,15 +957,15 @@
     <div class="settings-panel" id="settingsPanel" hidden>
       <div class="settings-row">
         <span class="settings-label">Language</span>
-        <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch to Vietnamese">🌐 VI</button>
+        <button class="setting-switch" id="languageSwitch" type="button" role="switch" aria-checked="false" aria-label="Switch language to Vietnamese"><span class="switch-state">EN</span><span class="switch-track"><span class="switch-thumb"></span></span></button>
       </div>
       <div class="settings-row">
         <span class="settings-label">Sound</span>
-        <button class="language-switch sound-switch" id="soundSwitch" type="button" aria-pressed="false">🔇 SOUND OFF</button>
+        <button class="setting-switch" id="soundSwitch" type="button" role="switch" aria-checked="false" aria-label="Sound off"><span class="switch-state">OFF</span><span class="switch-track"><span class="switch-thumb"></span></span></button>
       </div>
       <div class="settings-row">
         <span class="settings-label" id="motionLabel">Motion</span>
-        <button class="language-switch" id="motionSwitch" type="button" aria-pressed="true">✨ ON</button>
+        <button class="setting-switch is-on" id="motionSwitch" type="button" role="switch" aria-checked="true" aria-label="Motion on"><span class="switch-state">ON</span><span class="switch-track"><span class="switch-thumb"></span></span></button>
       </div>
     </div>
   </div>
@@ -1309,11 +1353,16 @@
   const motionButton=document.getElementById("motionSwitch");
   const motionLabel=document.getElementById("motionLabel");
   let motionEnabled=true;
+  function updateSwitch(button, enabled, onText, offText, label) {
+    button.classList.toggle("is-on", enabled);
+    button.setAttribute("aria-checked", String(enabled));
+    button.setAttribute("aria-label", label + (enabled ? " on" : " off"));
+    button.querySelector(".switch-state").textContent = enabled ? onText : offText;
+  }
   motionButton.addEventListener("click",()=>{
     motionEnabled=!motionEnabled;
     document.body.classList.toggle("reduce-motion",!motionEnabled);
-    motionButton.textContent=motionEnabled?"✨ ON":"⏸ OFF";
-    motionButton.setAttribute("aria-pressed",String(motionEnabled));
+    updateSwitch(motionButton,motionEnabled,"ON","OFF","Motion");
   });
 
   const settingsToggle = document.getElementById("settingsToggle");
@@ -1355,12 +1404,9 @@
       }
     });
     motionLabel.textContent = language === "en" ? "Motion" : "Hiệu ứng";
-    motionButton.textContent = motionEnabled ? (language === "en" ? "✨ ON" : "✨ BẬT") : (language === "en" ? "⏸ OFF" : "⏸ TẮT");
-    languageButton.textContent = language === "en" ? "🌐 VI" : "🌐 EN";
-    languageButton.setAttribute("aria-label", language === "en" ? "Chuyển sang tiếng Việt" : "Switch to English");
-    soundButton.textContent = soundEnabled
-      ? (language === "en" ? "🔊 SOUND ON" : "🔊 ÂM THANH BẬT")
-      : (language === "en" ? "🔇 SOUND OFF" : "🔇 ÂM THANH TẮT");
+    updateSwitch(motionButton,motionEnabled,language === "en" ? "ON" : "BẬT",language === "en" ? "OFF" : "TẮT",language === "en" ? "Motion" : "Hiệu ứng");
+    updateSwitch(languageButton,language === "vi", "VI", "EN", language === "en" ? "Language Vietnamese" : "Ngôn ngữ tiếng Việt");
+    updateSwitch(soundButton,soundEnabled,language === "en" ? "ON" : "BẬT",language === "en" ? "OFF" : "TẮT",language === "en" ? "Sound" : "Âm thanh");
   }
 
   languageButton.addEventListener("click", () => {
@@ -1416,10 +1462,7 @@
 
   soundButton.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
-    soundButton.textContent = soundEnabled
-      ? (currentLanguage === "en" ? "🔊 SOUND ON" : "🔊 ÂM THANH BẬT")
-      : (currentLanguage === "en" ? "🔇 SOUND OFF" : "🔇 ÂM THANH TẮT");
-    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    updateSwitch(soundButton,soundEnabled,currentLanguage === "en" ? "ON" : "BẬT",currentLanguage === "en" ? "OFF" : "TẮT",currentLanguage === "en" ? "Sound" : "Âm thanh");
     if (soundEnabled) playClickSound();
   });
 
