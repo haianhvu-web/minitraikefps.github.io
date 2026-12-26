@@ -545,31 +545,43 @@
       body::before { animation: none; }
       .back-to-top { right: 14px; bottom: 14px; }
       header {
-        justify-content: center;
-        gap: 10px 12px;
-        padding: 13px 4%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 4%;
       }
 
       .logo {
-        width: 100%;
-        text-align: center;
+        width: auto;
+        text-align: left;
+        order: 1;
+        font-size: 20px;
       }
 
-      nav {
-        width: 100%;
+      .menu-toggle {
+        order: 2;
+        margin-left: auto;
+      }
+
+      .settings-wrap {
+        order: 3;
+        width: auto;
+        display: flex;
         justify-content: center;
+      }
+
+      header nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
         gap: 7px 13px;
+        padding: 12px 2px 4px;
+        border-top: 1px solid #292018;
       }
 
       nav a {
         font-size: 12px;
         padding: 6px 1px;
-      }
-
-      .settings-wrap {
-        width: 100%;
-        display: flex;
-        justify-content: center;
       }
 
       .settings-panel {
