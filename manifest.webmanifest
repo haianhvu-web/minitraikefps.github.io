@@ -1,0 +1,17 @@
+{
+  "name": "Mini Strike FPS",
+  "short_name": "Mini Strike",
+  "description": "Independent first-person shooter game project.",
+  "start_url": "/minitraikefps.github.io/",
+  "scope": "/minitraikefps.github.io/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/minitraikefps.github.io/mini-strike-favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
