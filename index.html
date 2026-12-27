@@ -944,6 +944,24 @@
       }
     }
 
+
+    /* Refined project landing experience */
+    .hero { position:relative; overflow:hidden; isolation:isolate; }
+    .hero::after { content:""; position:absolute; z-index:-1; width:360px; height:360px; right:5%; top:50%; transform:translateY(-50%); border:1px solid rgba(255,106,0,.16); border-radius:50%; box-shadow:0 0 0 34px rgba(255,106,0,.025),0 0 0 72px rgba(255,106,0,.018),0 0 90px rgba(255,106,0,.08); pointer-events:none; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:9px; margin:0 0 26px; }
+    .hero-tags span { border:1px solid #573015; background:rgba(20,15,11,.72); color:#e6b18b; border-radius:3px; padding:6px 10px; font-size:10px; font-weight:900; letter-spacing:1.2px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .btn-outline { color:#ff9a50; background:transparent; border:1px solid #88400f; }
+    .btn-outline:hover { color:#090909; background:#ff8a36; border-color:#ff8a36; }
+    .hero-footnote { display:flex; align-items:center; gap:9px; margin-top:32px; color:#777; font-size:10px; font-weight:900; letter-spacing:1.6px; }
+    .hero-live-dot { width:7px; height:7px; border-radius:50%; background:#ff6a00; box-shadow:0 0 10px #ff6a00; }
+    .hero-divider { color:#573015; }
+    .status-card,.news-item { transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+    .status-card:hover { transform:translateY(-3px); border-color:#88400f; background:#17120e; }
+    .news-item:hover { transform:translateY(-3px); border-color:#88400f; }
+    @media(max-width:650px) { .hero::after { width:230px; height:230px; right:-95px; top:22%; } .hero-tags { gap:7px; } .hero-tags span { font-size:9px; } .hero-actions { align-items:stretch; } .hero-actions .btn { text-align:center; } .hero-footnote { font-size:9px; letter-spacing:1px; } }
+    @media(prefers-reduced-motion:reduce) { .status-card,.news-item { transition:none; } }
+
 </style>
   <meta name="google-site-verification" content="MDD5tl2MCWt_yz5oKUTCZul_aJsLtlOZ0Er1mxqNnVA" />
 </head>
@@ -1002,7 +1020,14 @@
     <div class="tag">INDEPENDENT FPS GAME PROJECT</div>
     <h1>MINI <span>STRIKE</span><br>FPS</h1>
     <p>Small Game. Big Battle.</p>
-    <a class="btn" href="#about">EXPLORE THE PROJECT</a>
+    <div class="hero-tags" aria-label="Project highlights">
+      <span>TACTICAL TEAM FPS</span><span>SNT vs SHAD</span><span>TEAM DEATHMATCH</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#about">EXPLORE THE PROJECT</a>
+      <a class="btn btn-outline" href="#development">VIEW DEVELOPMENT</a>
+    </div>
+    <div class="hero-footnote"><span class="hero-live-dot"></span> INDEPENDENT PROJECT <span class="hero-divider">/</span> EARLY DEVELOPMENT</div>
   </section>
 
   <section id="about">
@@ -1133,6 +1158,14 @@
       <p>Learning the GDevelop editor through a separate small test project.</p>
     </div>
 
+    <div class="log">
+      <strong>GDevelop Prototype — Movement Test</strong>
+      <p>Basic character movement is working in the separate GDevelop practice prototype. This is a learning milestone, not a playable build of the main game.</p>
+    </div>
+    <div class="log">
+      <strong>Website Upgrade — 27 December 2026</strong>
+      <p>Custom 404 page, social preview metadata, web app manifest and loading/performance refinements have been added to the official website.</p>
+    </div>
     <div class="notice">
       The GDevelop learning project is a separate prototype exercise.
       It is not yet a playable Mini Strike FPS build.
@@ -1142,7 +1175,7 @@
     <div class="status-grid">
       <article class="status-card"><span class="status"><span class="status-dot"></span>PLANNING</span><h3>Game Concept</h3><p>Core concept, Team Deathmatch direction and two factions planned.</p></article>
       <article class="status-card"><span class="status"><span class="status-dot"></span>LIVE</span><h3>Official Website</h3><p>Website published with responsive layout and bilingual interface.</p></article>
-      <article class="status-card"><span class="status"><span class="status-dot"></span>LEARNING</span><h3>GDevelop Practice</h3><p>A separate learning prototype; not the playable Mini Strike FPS game.</p></article>
+      <article class="status-card"><span class="status"><span class="status-dot"></span>LEARNING</span><h3>GDevelop Practice</h3><p>Basic character movement works in the separate learning prototype. Not the main game build.</p></article>
       <article class="status-card"><span class="status"><span class="status-dot"></span>NOT STARTED</span><h3>Full Game Build</h3><p>No public playable Mini Strike FPS build is available yet.</p></article>
     </div>
   </section>
@@ -1153,7 +1186,8 @@
     <div class="grid">
       <article class="news-item"><div class="news-date">25 DECEMBER 2026</div><h3>Website Foundation</h3><p>The official Mini Strike FPS website is online with responsive layouts, language switching and project information.</p></article>
       <article class="news-item"><div class="news-date">25 DECEMBER 2026</div><h3>Search Visibility Setup</h3><p>Google Search Console verification and sitemap files have been added. Search indexing is still pending.</p></article>
-      <article class="news-item"><div class="news-date">CURRENT PROJECT NOTE</div><h3>Game Development</h3><p>The GDevelop practice project remains separate from the main Mini Strike FPS game. No gameplay release is announced.</p></article>
+      <article class="news-item"><div class="news-date">27 DECEMBER 2026</div><h3>Website Upgrade</h3><p>Custom 404 page, social preview metadata, web app manifest and loading/performance refinements have been added.</p></article>
+      <article class="news-item"><div class="news-date">CURRENT PROJECT NOTE</div><h3>Game Development</h3><p>The separate GDevelop practice prototype now has basic character movement working. It is not yet the main Mini Strike FPS game.</p></article>
     </div>
   </section>
 
@@ -1238,6 +1272,18 @@
     "The wide logo artwork is used for larger brand displays, while the compact\n      icon is designed for small spaces such as the browser tab. Both help keep\n      the Mini Strike identity consistent.": "Logo ngang được dùng cho những khu vực hiển thị lớn, còn biểu tượng nhỏ\n      phù hợp với những vị trí như tab trình duyệt. Cả hai giúp giữ nhận diện\n      Mini Strike nhất quán.",
     "INDEPENDENT FPS GAME PROJECT": "DỰ ÁN GAME FPS ĐỘC LẬP",
     "EXPLORE THE PROJECT": "KHÁM PHÁ DỰ ÁN",
+    "VIEW DEVELOPMENT": "XEM TIẾN ĐỘ",
+    "TACTICAL TEAM FPS": "FPS CHIẾN ĐẤU ĐỘI",
+    "SNT vs SHAD": "SNT đối đầu SHAD",
+    "TEAM DEATHMATCH": "ĐẤU ĐỘI",
+    "INDEPENDENT PROJECT": "DỰ ÁN ĐỘC LẬP",
+    "EARLY DEVELOPMENT": "GIAI ĐOẠN ĐẦU",
+    "GDevelop Prototype — Movement Test": "Nguyên mẫu GDevelop — Thử nghiệm di chuyển",
+    "Basic character movement is working in the separate GDevelop practice prototype. This is a learning milestone, not a playable build of the main game.": "Chuyển động nhân vật cơ bản đã hoạt động trong nguyên mẫu GDevelop thực hành riêng. Đây là cột mốc học tập, chưa phải bản chơi được của game chính.",
+    "Website Upgrade — 27 December 2026": "Nâng cấp website — 27/12/2026",
+    "Custom 404 page, social preview metadata, web app manifest and loading/performance refinements have been added to the official website.": "Website chính thức đã được bổ sung trang 404 riêng, thông tin xem trước khi chia sẻ, web app manifest và tinh chỉnh tải trang/hiệu năng.",
+    "Basic character movement works in the separate learning prototype. Not the main game build.": "Chuyển động nhân vật cơ bản đã hoạt động trong nguyên mẫu thực hành riêng. Chưa phải bản game chính.",
+    "Website Upgrade": "Nâng cấp website",
     "01 / ABOUT": "01 / GIỚI THIỆU",
     "About Mini Strike FPS": "Về Mini Strike FPS",
     "Mini Strike FPS is an independent first-person shooter game project. The project aims to create exciting team-based combat with a focus on accessible gameplay and a distinctive visual identity.": "Mini Strike FPS là một dự án game bắn súng góc nhìn thứ nhất độc lập. Dự án hướng đến những trận đấu đồng đội hấp dẫn, lối chơi dễ tiếp cận và phong cách hình ảnh riêng biệt.",
@@ -1282,6 +1328,7 @@
     "Website Update — 25 December 2026": "Cập nhật website — 25/12/2026",
     "Responsive layouts, a settings menu, English and Vietnamese language switching, and optional interface sounds are available on the official website.": "Website hiện có giao diện thích ứng, menu cài đặt, chuyển đổi tiếng Anh và tiếng Việt, cùng âm thanh giao diện tùy chọn.",
     "Website Polish — 25 December 2026": "Hoàn thiện website — 25/12/2026",
+    "27 DECEMBER 2026": "27 THÁNG 12 NĂM 2026",
     "Custom FPS cursor, scroll progress indicator, back-to-top button, mobile navigation, SEO metadata, custom 404 page, copy-link button, and subtle animated background effects are available.": "Website hiện có con trỏ phong cách FPS, thanh tiến trình cuộn, nút về đầu trang, menu điện thoại, thông tin SEO, trang 404 riêng, nút sao chép liên kết và hiệu ứng nền chuyển động nhẹ.",
     "Prototype Learning": "Học làm nguyên mẫu",
     "Learning the GDevelop editor through a separate small test project.": "Tìm hiểu trình chỉnh sửa GDevelop thông qua một dự án thử nghiệm nhỏ riêng biệt.",
