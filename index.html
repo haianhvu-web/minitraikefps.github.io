@@ -330,12 +330,22 @@
       .switch-track,.switch-thumb { transition: none; }
     }
 
-    .page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#080808;transition:opacity .35s ease,visibility .35s ease}
+    .page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,rgba(103,48,13,.22),transparent 42%),linear-gradient(120deg,#080909 0%,#111313 55%,#080909 100%);transition:opacity .55s ease,visibility .55s ease}
+    .page-loader:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);pointer-events:none}
+    .page-loader:after{content:"";position:absolute;width:48vw;height:48vw;min-width:320px;min-height:320px;right:-12vw;top:8%;border:1px solid rgba(255,106,0,.12);transform:rotate(32deg);box-shadow:0 0 100px rgba(255,106,0,.05),inset 0 0 80px rgba(255,106,0,.035);pointer-events:none}
     .page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .loader-content{text-align:center}.loader-mark{color:#ff6a00;font-size:30px;font-weight:900;letter-spacing:3px;animation:loaderPulse 1s ease-in-out infinite alternate}
-    .loader-line{width:150px;height:3px;margin:16px auto 0;overflow:hidden;background:#292929}
-    .loader-line:after{content:"";display:block;width:45%;height:100%;background:#ff6a00;animation:loaderProgress .9s ease-in-out infinite}
-    @keyframes loaderPulse{to{opacity:.55}} @keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+    .loader-content{position:relative;z-index:1;width:min(520px,84vw);text-align:left}
+    .loader-kicker{color:#ff8733;font-size:10px;font-weight:900;letter-spacing:4px;margin-bottom:18px}
+    .loader-mark{color:#f5f5f5;font-size:clamp(34px,7vw,58px);font-weight:950;letter-spacing:2px;line-height:1;text-shadow:0 8px 35px #000}
+    .loader-mark span{color:#ff6a00}
+    .loader-subtitle{margin-top:12px;color:#8b8b8b;font-size:11px;letter-spacing:2.6px;font-weight:800}
+    .loader-track{height:3px;margin-top:38px;background:#292929;overflow:hidden}
+    .loader-track:after{content:"";display:block;width:38%;height:100%;background:linear-gradient(90deg,#a83d00,#ff6a00,#ffb16f);box-shadow:0 0 14px rgba(255,106,0,.65);animation:loaderProgress 1.15s cubic-bezier(.4,0,.2,1) infinite}
+    .loader-meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#777;font-size:9px;font-weight:800;letter-spacing:1.8px}
+    .loader-status{color:#ff9a50}
+    @keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+    @media(max-width:480px){.loader-meta{font-size:8px;letter-spacing:1px}.loader-track{margin-top:30px}}
+
     .reveal-ready .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
     .reveal-ready .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
     .reduce-motion *, .reduce-motion *:before, .reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -969,7 +979,7 @@
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<div class="page-loader" id="pageLoader" role="status" aria-label="Loading Mini Strike"><div class="loader-content"><div class="loader-mark">MINI STRIKE</div><div class="loader-line"></div></div></div>
+<div class="page-loader" id="pageLoader" role="status" aria-label="Loading Mini Strike FPS"><div class="loader-content"><div class="loader-kicker">INDEPENDENT FPS GAME PROJECT</div><div class="loader-mark">MINI STRIKE<span>.</span></div><div class="loader-subtitle">SMALL GAME. BIG BATTLE.</div><div class="loader-track"></div><div class="loader-meta"><span class="loader-status">INITIALIZING WEBSITE</span><span>MINI STRIKE FPS</span></div></div></div>
 
 <header>
   <a class="logo" href="#home">MINI <span>STRIKE</span></a>
