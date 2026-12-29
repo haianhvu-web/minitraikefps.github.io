@@ -18,6 +18,8 @@
     a{display:inline-block;padding:13px 22px;background:#ff6a00;color:#090909;text-decoration:none;font-weight:900;letter-spacing:.5px;border-radius:3px}
     a:hover,a:focus-visible{background:#ff9852;outline:2px solid #fff;outline-offset:3px}
     .mark{margin-top:32px;color:#777;font-size:12px;font-weight:900;letter-spacing:3px}.mark span{color:#ff6a00}
+    .language{margin-top:18px;border:1px solid #88400f;background:transparent;color:#ff9a50;padding:8px 13px;border-radius:3px;font-weight:900;cursor:pointer}
+    .language:hover{background:#ff6a00;color:#090909}
   </style>
 </head>
 <body>
@@ -27,6 +29,23 @@
     <p>The page you're looking for may have moved, been renamed, or is not available yet.</p>
     <a href="/minitraikefps.github.io/">BACK TO HOME</a>
     <div class="mark">MINI <span>STRIKE</span> FPS</div>
+    <button class="language" id="languageToggle" type="button" aria-label="Switch language">VI</button>
   </main>
+  <script>
+    const toggle = document.getElementById("languageToggle");
+    let language = "en";
+    toggle.addEventListener("click", () => {
+      language = language === "en" ? "vi" : "en";
+      document.documentElement.lang = language;
+      document.title = language === "en" ? "404 — Page Not Found | Mini Strike FPS" : "404 — Không tìm thấy trang | Mini Strike FPS";
+      document.querySelector("h1").textContent = language === "en" ? "PAGE NOT FOUND" : "KHÔNG TÌM THẤY TRANG";
+      document.querySelector("main p:not(.code)").textContent = language === "en"
+        ? "The page you're looking for may have moved, been renamed, or is not available yet."
+        : "Trang bạn đang tìm có thể đã được di chuyển, đổi tên hoặc hiện chưa khả dụng.";
+      document.querySelector("main a").textContent = language === "en" ? "BACK TO HOME" : "QUAY VỀ TRANG CHỦ";
+      toggle.textContent = language === "en" ? "VI" : "EN";
+      toggle.setAttribute("aria-label", language === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh");
+    });
+  </script>
 </body>
 </html>
