@@ -1588,7 +1588,7 @@
 
     document.querySelectorAll("body *").forEach(element => {
       if (element.children.length === 0) {
-        const original = element.textContent.replace(/\\s+/g, " ").trim();
+        const original = element.textContent.replace(/\s+/g, " ").trim();
         if (language === "vi" && normalizedTranslations[original]) {
           if (!element.dataset.englishText) element.dataset.englishText = element.textContent;
           element.textContent = normalizedTranslations[original];
