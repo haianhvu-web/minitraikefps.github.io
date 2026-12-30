@@ -1,51 +1,508 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#08090b">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; upgrade-insecure-requests">
+
   <title>404 — Page Not Found | Mini Strike FPS</title>
+
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#241207 0,#090909 58%);color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;text-align:center}
-    main{width:min(100%,620px);padding:clamp(28px,7vw,58px);border:1px solid #573015;background:rgba(16,16,16,.94);box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
-    main:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#ff6a00,transparent)}
-    .code{margin:0;color:#ff6a00;font-size:clamp(76px,20vw,132px);line-height:.95;font-weight:950;letter-spacing:-6px}
-    h1{margin:22px 0 10px;font-size:clamp(22px,5vw,32px);letter-spacing:1px}
-    p{color:#aaa;line-height:1.7;margin:0 auto 26px;max-width:420px}
-    a{display:inline-block;padding:13px 22px;background:#ff6a00;color:#090909;text-decoration:none;font-weight:900;letter-spacing:.5px;border-radius:3px}
-    a:hover,a:focus-visible{background:#ff9852;outline:2px solid #fff;outline-offset:3px}
-    .mark{margin-top:32px;color:#777;font-size:12px;font-weight:900;letter-spacing:3px}.mark span{color:#ff6a00}
-    .language{margin-top:18px;border:1px solid #88400f;background:transparent;color:#ff9a50;padding:8px 13px;border-radius:3px;font-weight:900;cursor:pointer}
-    .language:hover{background:#ff6a00;color:#090909}
+    :root {
+      color-scheme: dark;
+      --orange: #ff6a00;
+      --bright: #ff8a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 26px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: #f4f5f6;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(
+          ellipse at 50% 44%,
+          rgba(255,92,0,.12),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 50% 100%,
+          rgba(255,106,0,.055),
+          transparent 48%
+        ),
+        linear-gradient(145deg,#090a0c,#050608 70%);
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,.025) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.025) 1px,
+          transparent 1px
+        );
+      background-size: 42px 42px;
+      mask-image: linear-gradient(
+        to bottom,
+        #000,
+        transparent 88%
+      );
+    }
+
+    .shell {
+      width: min(100%, 850px);
+      position: relative;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 13px;
+      color: #777d85;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.1px;
+    }
+
+    .brand {
+      color: #e8e9eb;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 12px var(--orange);
+    }
+
+    .panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px,7vw,70px)
+               clamp(22px,7vw,76px) 34px;
+      text-align: center;
+      border: 1px solid rgba(255,106,0,.28);
+      background: linear-gradient(
+        145deg,
+        rgba(20,22,25,.98),
+        rgba(15,17,20,.94) 55%,
+        rgba(12,13,15,.98)
+      );
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.58),
+        0 0 55px rgba(255,92,0,.055);
+    }
+
+    .panel:before,
+    .panel:after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      z-index: -1;
+      border-color: var(--orange);
+      opacity: .75;
+    }
+
+    .panel:before {
+      top: 13px;
+      left: 13px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .panel:after {
+      right: 13px;
+      bottom: 13px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+
+    .beam {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--orange),
+        transparent
+      );
+      box-shadow: 0 0 18px var(--orange);
+      animation: scan 5s linear infinite;
+    }
+
+    @keyframes scan {
+      to {
+        left: 110%;
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--bright);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .error-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 0 auto 10px;
+    }
+
+    .error-code {
+      margin: 0;
+      color: #f6f6f6;
+      font-size: clamp(100px,23vw,190px);
+      font-weight: 950;
+      letter-spacing: -11px;
+      line-height: .86;
+      text-shadow: 0 0 32px rgba(255,106,0,.13);
+    }
+
+    .error-code:after {
+      content: "404";
+      position: absolute;
+      inset: 0;
+      color: var(--orange);
+      opacity: .16;
+      transform: translate(5px,3px);
+      clip-path: inset(48% 0 28% 0);
+    }
+
+    h1 {
+      margin: 20px 0 12px;
+      font-size: clamp(22px,4.4vw,34px);
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .description {
+      max-width: 470px;
+      margin: 0 auto;
+      color: #a6a9ae;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 30px 0 34px;
+    }
+
+    .home {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid var(--orange);
+      border-radius: 3px;
+      color: #101010;
+      background: var(--orange);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 1.1px;
+      box-shadow: 0 8px 25px rgba(255,106,0,.17);
+      transition:
+        transform .18s ease,
+        background .18s ease,
+        box-shadow .18s ease;
+    }
+
+    .home:hover,
+    .home:focus-visible {
+      transform: translateY(-3px);
+      background: var(--bright);
+      box-shadow: 0 12px 30px rgba(255,106,0,.3);
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+
+    .home .arrow {
+      font-size: 18px;
+      line-height: 0;
+    }
+
+    .language {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid #41454b;
+      border-radius: 3px;
+      color: #c6c9cd;
+      background: #17191c;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition:
+        border-color .18s ease,
+        color .18s ease;
+    }
+
+    .language:hover,
+    .language:focus-visible {
+      border-color: var(--orange);
+      color: var(--bright);
+      outline: none;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #39312b,
+        transparent
+      );
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      color: #666c73;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .bottom strong {
+      color: #b9bdc2;
+    }
+
+    .bottom strong span {
+      color: var(--orange);
+    }
+
+    .coordinates {
+      color: #555b62;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 18px;
+      }
+
+      .topline {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+      }
+
+      .panel {
+        padding-top: 48px;
+        padding-bottom: 26px;
+      }
+
+      .error-code {
+        letter-spacing: -6px;
+      }
+
+      .bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *:before,
+      *:after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main>
-    <p class="code" aria-label="Error 404">404</p>
-    <h1>PAGE NOT FOUND</h1>
-    <p>The page you're looking for may have moved, been renamed, or is not available yet.</p>
-    <a href="/minitraikefps.github.io/">BACK TO HOME</a>
-    <div class="mark">MINI <span>STRIKE</span> FPS</div>
-    <button class="language" id="languageToggle" type="button" aria-label="Switch language">VI</button>
-  </main>
+  <div class="shell">
+
+    <div class="topline">
+      <div class="brand">
+        MINI <span>STRIKE</span> FPS
+      </div>
+
+      <div class="status" id="statusText">
+        SYSTEM MESSAGE
+      </div>
+    </div>
+
+    <main class="panel">
+
+      <div class="beam" aria-hidden="true"></div>
+
+      <p class="eyebrow" id="eyebrow">
+        WEBSITE // PAGE ERROR
+      </p>
+
+      <div class="error-wrap">
+        <p class="error-code" aria-label="Error 404">
+          404
+        </p>
+      </div>
+
+      <h1 id="heading">
+        PAGE NOT FOUND
+      </h1>
+
+      <p class="description" id="description">
+        Sorry, the page you're looking for could not be found.
+        It may have moved, been renamed, or is no longer available.
+      </p>
+
+      <div class="actions">
+
+        <a class="home" href="/minitraikefps.github.io/">
+          <span class="arrow" aria-hidden="true">←</span>
+          <span id="homeText">BACK TO HOME</span>
+        </a>
+
+        <button
+          class="language"
+          id="languageToggle"
+          type="button"
+          aria-label="Switch to Vietnamese">
+          VI
+        </button>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="bottom">
+
+        <div>
+          <strong>
+            MINI <span>STRIKE</span> FPS
+          </strong>
+          &nbsp; // &nbsp; INDEPENDENT FPS PROJECT
+        </div>
+
+        <div class="coordinates" id="footerText">
+          ERROR CODE: 404 &nbsp; • &nbsp; PAGE UNAVAILABLE
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
   <script>
-    const toggle = document.getElementById("languageToggle");
-    let language = "en";
-    toggle.addEventListener("click", () => {
-      language = language === "en" ? "vi" : "en";
-      document.documentElement.lang = language;
-      document.title = language === "en" ? "404 — Page Not Found | Mini Strike FPS" : "404 — Không tìm thấy trang | Mini Strike FPS";
-      document.querySelector("h1").textContent = language === "en" ? "PAGE NOT FOUND" : "KHÔNG TÌM THẤY TRANG";
-      document.querySelector("main p:not(.code)").textContent = language === "en"
-        ? "The page you're looking for may have moved, been renamed, or is not available yet."
-        : "Trang bạn đang tìm có thể đã được di chuyển, đổi tên hoặc hiện chưa khả dụng.";
-      document.querySelector("main a").textContent = language === "en" ? "BACK TO HOME" : "QUAY VỀ TRANG CHỦ";
-      toggle.textContent = language === "en" ? "VI" : "EN";
-      toggle.setAttribute("aria-label", language === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh");
-    });
+    (() => {
+      const toggle =
+        document.getElementById("languageToggle");
+
+      let language = "en";
+
+      const content = {
+        en: {
+          title: "404 — Page Not Found | Mini Strike FPS",
+          status: "SYSTEM MESSAGE",
+          eyebrow: "WEBSITE // PAGE ERROR",
+          heading: "PAGE NOT FOUND",
+          description:
+            "Sorry, the page you're looking for could not be found. It may have moved, been renamed, or is no longer available.",
+          home: "BACK TO HOME",
+          footer:
+            "ERROR CODE: 404 &nbsp; • &nbsp; PAGE UNAVAILABLE",
+          label: "Switch to Vietnamese"
+        },
+
+        vi: {
+          title: "404 — Không tìm thấy trang | Mini Strike FPS",
+          status: "THÔNG BÁO HỆ THỐNG",
+          eyebrow: "WEBSITE // LỖI TRANG",
+          heading: "KHÔNG TÌM THẤY TRANG",
+          description:
+            "Xin lỗi, không tìm thấy trang bạn đang tìm. Trang có thể đã được di chuyển, đổi tên hoặc không còn khả dụng.",
+          home: "QUAY VỀ TRANG CHỦ",
+          footer:
+            "MÃ LỖI: 404 &nbsp; • &nbsp; TRANG KHÔNG KHẢ DỤNG",
+          label: "Chuyển sang tiếng Anh"
+        }
+      };
+
+      toggle.addEventListener("click", () => {
+        language = language === "en" ? "vi" : "en";
+
+        const t = content[language];
+
+        document.documentElement.lang = language;
+        document.title = t.title;
+
+        document.getElementById("statusText").textContent =
+          t.status;
+
+        document.getElementById("eyebrow").textContent =
+          t.eyebrow;
+
+        document.getElementById("heading").textContent =
+          t.heading;
+
+        document.getElementById("description").textContent =
+          t.description;
+
+        document.getElementById("homeText").textContent =
+          t.home;
+
+        document.getElementById("footerText").innerHTML =
+          t.footer;
+
+        toggle.textContent =
+          language === "en" ? "VI" : "EN";
+
+        toggle.setAttribute("aria-label", t.label);
+      });
+    })();
   </script>
 </body>
 </html>
