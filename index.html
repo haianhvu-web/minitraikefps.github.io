@@ -129,8 +129,16 @@
 
     nav {
       display: flex;
+      flex: 1 1 0;
+      justify-content: center;
       gap: 19px;
       flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .settings-wrap {
+      flex: 0 0 auto;
+      margin-left: auto;
     }
 
     nav a {
@@ -654,6 +662,7 @@
 
       .settings-wrap {
         order: 3;
+        margin-left: 0;
         width: auto;
         display: flex;
         justify-content: center;
@@ -661,6 +670,7 @@
 
       header nav {
         order: 4;
+        flex: 0 0 100%;
         width: 100%;
         justify-content: flex-start;
         gap: 7px 13px;
