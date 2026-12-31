@@ -475,13 +475,32 @@
       font-weight: bold;
     }
 
-    .team-snt {
-      border-top: 3px solid #36a5ff;
+    .team-snt { border-top: 3px solid #36a5ff; }
+    .team-shad { border-top: 3px solid #a34dff; }
+    .faction-card {
+      position: relative; overflow: hidden; min-height: 250px; padding: 28px;
+      background: linear-gradient(145deg,#171717,#101010 65%,#191919);
+      border: 1px solid #303030; border-radius: 7px;
+      transition: transform .25s ease,border-color .25s ease,box-shadow .25s ease;
     }
-
-    .team-shad {
-      border-top: 3px solid #a34dff;
+    .faction-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(0,0,0,.3); }
+    .faction-snt:hover { border-color: #36a5ff; }
+    .faction-shad:hover { border-color: #a34dff; }
+    .faction-code {
+      position: absolute; right: 18px; top: 12px; font-size: 48px;
+      font-weight: 950; letter-spacing: 5px; opacity: .15; pointer-events: none;
     }
+    .faction-snt .faction-code { color: #36a5ff; }
+    .faction-shad .faction-code { color: #a34dff; }
+    .faction-tag { color: #999; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+    .faction-snt h3 { color: #55baff; }
+    .faction-shad h3 { color: #c58bff; }
+    .faction-card h3 { position: relative; margin: 25px 0 12px; font-size: 25px; }
+    .faction-card p { color: #aaa; line-height: 1.7; max-width: 520px; }
+    .faction-motto { margin-top: 25px; font-size: 10px; font-weight: 900; letter-spacing: 1.5px; }
+    .faction-snt .faction-motto { color: #55baff; }
+    .faction-shad .faction-motto { color: #c58bff; }
+    @media(max-width:650px) { .faction-card { min-height: 220px; padding: 21px; } }
 
     .log {
       border-left: 3px solid #ff6a00;
@@ -1118,21 +1137,25 @@
   </section>
 
   <section class="dark" id="teams">
-    <div class="section-label">04 / FACTIONS</div>
+    <div class="section-label">04 / OPERATORS</div>
     <h2>Choose Your Side</h2>
-    <p class="intro">Two factions are part of the Mini Strike FPS universe.</p>
+    <p class="intro">Two factions. One battlefield. Discover the SNT Sentinels and SHAD Shadow Unit.</p>
 
     <div class="grid">
-      <div class="card team-snt">
-        <div class="team-mark">FACTION 01 / SENTINELS</div>
+      <article class="faction-card faction-snt">
+        <div class="faction-code" aria-hidden="true">SNT</div>
+        <div class="faction-tag">FACTION 01 / SENTINELS</div>
         <h3>SNT SENTINELS</h3>
-        <p>The Sentinel faction. More information about its identity and background will be revealed later.</p>
-      </div>
-      <div class="card team-shad">
-        <div class="team-mark">FACTION 02 / SHADOW UNIT</div>
+        <p>The Sentinel faction. Part of the Mini Strike FPS universe. More operator details coming soon.</p>
+        <div class="faction-motto">DISCIPLINE / TEAMWORK / DEFENSE</div>
+      </article>
+      <article class="faction-card faction-shad">
+        <div class="faction-code" aria-hidden="true">SHAD</div>
+        <div class="faction-tag">FACTION 02 / SHADOW UNIT</div>
         <h3>SHAD SHADOW UNIT</h3>
-        <p>The Shadow Unit faction. Its story and visual identity are planned for future development.</p>
-      </div>
+        <p>The Shadow Unit faction. Part of the Mini Strike FPS universe. More operator details coming soon.</p>
+        <div class="faction-motto">STEALTH / STRATEGY / PRECISION</div>
+      </article>
     </div>
   </section>
 
@@ -1335,6 +1358,13 @@
     "The first planned game mode for Mini Strike FPS. Two teams face each other in a competitive battle. Detailed match rules are still being designed.": "Chế độ chơi đầu tiên được lên kế hoạch cho Mini Strike FPS. Hai đội đối đầu trong một trận chiến cạnh tranh. Luật trận đấu chi tiết vẫn đang được thiết kế.",
     "PLANNED GAME MODE": "CHẾ ĐỘ ĐANG LÊN KẾ HOẠCH",
     "Choose your side, work with your teammates and compete for victory.": "Chọn phe, phối hợp cùng đồng đội và chiến đấu để giành chiến thắng.",
+    "04 / OPERATORS": "04 / ĐẶC NHIỆM",
+    "Two factions. One battlefield. Discover the SNT Sentinels and SHAD Shadow Unit.": "Hai phe phái. Một chiến trường. Khám phá SNT Sentinels và SHAD Shadow Unit.",
+    "FACTION 01 / SENTINELS": "PHE 01 / SENTINELS",
+    "The Sentinel faction. Part of the Mini Strike FPS universe. More operator details coming soon.": "Phe Sentinel trong thế giới Mini Strike FPS. Thông tin đặc nhiệm sẽ được cập nhật sau.",
+    "DISCIPLINE / TEAMWORK / DEFENSE": "KỶ LUẬT / ĐỒNG ĐỘI / PHÒNG THỦ",
+    "The Shadow Unit faction. Part of the Mini Strike FPS universe. More operator details coming soon.": "Phe Shadow Unit trong thế giới Mini Strike FPS. Thông tin đặc nhiệm sẽ được cập nhật sau.",
+    "STEALTH / STRATEGY / PRECISION": "ẨN MÌNH / CHIẾN THUẬT / CHÍNH XÁC",
     "04 / FACTIONS": "04 / PHE PHÁI", "Choose Your Side": "Chọn phe của bạn",
     "Two factions are part of the Mini Strike FPS universe.": "Hai phe phái là một phần trong thế giới Mini Strike FPS.",
     "The Sentinel faction. More information about its identity and background will be revealed later.": "Phe Sentinel. Thông tin về bản sắc và câu chuyện của phe sẽ được hé lộ sau.",
