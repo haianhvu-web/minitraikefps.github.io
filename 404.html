@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080a0e">
+<meta name="description" content="Mini Strike FPS — requested page not found. Return to the official website.">
 <title>404 | Mini Strike FPS</title>
 
 <style>
@@ -56,7 +57,7 @@ body::before {
   width: min(100%,780px);
   position: relative;
   padding: 3px;
-  background: linear-gradient(135deg,var(--orange),transparent 35%,transparent 65%,#743000);
+  background: linear-gradient(135deg,var(--orange) 0%,rgba(255,106,0,.18) 22%,transparent 43%,rgba(255,106,0,.12) 70%,#743000 100%);
   clip-path: polygon(0 0,94% 0,100% 7%,100% 100%,6% 100%,0 93%);
   animation: appear .7s ease both;
 }
@@ -64,7 +65,7 @@ body::before {
 .panel {
   position: relative;
   overflow: hidden;
-  min-height: 510px;
+  min-height: 540px;
   padding: 34px 42px;
   text-align: center;
   background:
@@ -221,7 +222,7 @@ body::before {
   color: var(--orange-light);
   font-size: 11px;
   font-weight: bold;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
 }
 
 h1 {
@@ -337,7 +338,7 @@ h1 {
   body { padding: 12px; }
 
   .panel {
-    min-height: 480px;
+    min-height: 500px;
     padding: 25px 18px;
   }
 
@@ -350,6 +351,10 @@ h1 {
     top: 65px;
     right: 22px;
   }
+
+  .panel::before, .panel::after { width: 42px; height: 42px; }
+  .panel::before { top: 10px; left: 10px; }
+  .panel::after { right: 10px; bottom: 10px; }
 
   .content { padding-top: 65px; }
 
@@ -430,7 +435,7 @@ h1 {
       id="homeButton"
     >
       <span>↗</span>
-      <span id="homeText">BACK TO MAIN BASE</span>
+      <span id="homeText">BACK TO HOME</span>
     </a>
   </div>
 </div>
@@ -456,7 +461,7 @@ const translations = {
     heading: "PAGE NOT FOUND",
     message: "The page you're looking for doesn't exist, has been moved, or the address is incorrect.",
     warning: "YOU GOT THE WRONG DOMAIN",
-    home: "BACK TO MAIN BASE",
+    home: "BACK TO HOME",
     footer: "404 // END OF SIGNAL"
   },
 
@@ -466,7 +471,7 @@ const translations = {
     heading: "KHÔNG TÌM THẤY TRANG",
     message: "Trang bạn đang tìm không tồn tại, đã được di chuyển hoặc địa chỉ truy cập không chính xác.",
     warning: "BẠN ĐÃ NHẬP SAI TÊN MIỀN",
-    home: "QUAY VỀ TRANG CHỦ",
+    home: "VỀ TRANG CHỦ",
     footer: "404 // MẤT TÍN HIỆU"
   }
 };
